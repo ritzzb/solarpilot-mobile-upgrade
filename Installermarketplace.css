@@ -1,0 +1,773 @@
+.marketplace-section {
+  padding: 85px 7%;
+  background: #ffffff;
+  scroll-margin-top: 75px;
+}
+
+.marketplace-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.marketplace-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 38px;
+}
+
+.marketplace-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #16a36a;
+}
+
+.marketplace-heading h2 {
+  color: #102a43;
+  font-size: clamp(29px, 4vw, 43px);
+  letter-spacing: -1.7px;
+  margin: 15px 0;
+}
+
+.marketplace-heading p {
+  color: #62748a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.marketplace-search {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 15px;
+  align-items: end;
+  background: #f6f9fc;
+  border: 1px solid #e6edf2;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.search-field label,
+.enquiry-modal form label {
+  display: block;
+  color: #34495e;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.search-field input,
+.enquiry-modal input,
+.enquiry-modal select,
+.enquiry-modal textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce4eb;
+  border-radius: 8px;
+  background: white;
+  color: #102a43;
+  padding: 13px;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.search-field input:focus,
+.enquiry-modal input:focus,
+.enquiry-modal select:focus,
+.enquiry-modal textarea:focus {
+  border-color: #16a36a;
+  box-shadow: 0 0 0 3px #16a36a18;
+}
+
+.marketplace-search-button {
+  background: #16a36a;
+  border: none;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.marketplace-search-button:hover {
+  background: #128455;
+}
+
+.marketplace-toolbar {
+  margin: 42px 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.marketplace-toolbar h3 {
+  color: #102a43;
+  font-size: 20px;
+}
+
+.marketplace-toolbar p {
+  color: #8998a8;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.clear-filters {
+  border: 1px solid #dce4eb;
+  background: white;
+  color: #536579;
+  border-radius: 7px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 26px;
+}
+
+.category-filter {
+  border: 1px solid #e2e9ee;
+  background: white;
+  color: #536579;
+  border-radius: 30px;
+  padding: 10px 17px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.category-filter.active {
+  color: white;
+  background: #102a43;
+  border-color: #102a43;
+}
+
+.installer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  scroll-margin-top: 100px;
+}
+
+.installer-card {
+  border: 1px solid #e5ebf0;
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: 0.2s ease;
+}
+
+.installer-card:hover {
+  transform: translateY(-4px);
+  border-color: #b6dfc9;
+  box-shadow: 0 12px 28px #102a4310;
+}
+
+.installer-card-top {
+  padding: 20px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.installer-avatar,
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  background: #e7f5ed;
+  color: #128455;
+  font-weight: 800;
+  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+}
+
+.demo-badge {
+  background: #fff5df;
+  color: #956000;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.installer-card-content {
+  padding: 17px 20px 20px;
+}
+
+.installer-card-content h3 {
+  color: #102a43;
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.installer-location {
+  color: #64778b;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.installer-location span {
+  color: #16a36a;
+}
+
+.installer-description {
+  color: #62748a;
+  font-size: 11px;
+  line-height: 1.8;
+  min-height: 60px;
+}
+
+.installer-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.installer-tags span {
+  background: #eaf7f0;
+  color: #128455;
+  border-radius: 5px;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.installer-services {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 0;
+  border-top: 1px solid #edf0f4;
+  color: #536579;
+  font-size: 10px;
+}
+
+.installer-services span::first-letter {
+  color: #16a36a;
+}
+
+.installer-card-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.view-profile-button,
+.enquiry-button {
+  flex: 1;
+  border: 1px solid #dce4eb;
+  border-radius: 7px;
+  background: white;
+  color: #102a43;
+  padding: 11px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.enquiry-button {
+  color: white;
+  background: #16a36a;
+  border-color: #16a36a;
+}
+
+.view-profile-button:hover {
+  border-color: #16a36a;
+  color: #128455;
+}
+
+.enquiry-button:hover {
+  background: #128455;
+}
+
+.no-results {
+  text-align: center;
+  padding: 55px 15px;
+  border: 1px dashed #cbd5df;
+  border-radius: 13px;
+}
+
+.no-results > div {
+  font-size: 35px;
+  color: #16a36a;
+}
+
+.no-results h3 {
+  margin: 12px 0;
+  color: #102a43;
+}
+
+.no-results p {
+  color: #62748a;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.marketplace-partner {
+  margin-top: 50px;
+  padding: 35px;
+  background: #102a43;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.marketplace-partner h3 {
+  color: white;
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.marketplace-partner p {
+  color: #c0d0df;
+  font-size: 12px;
+}
+
+.marketplace-partner a {
+  background: #f59e0b;
+  color: #102a43;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.marketplace-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #081b2bd9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.marketplace-modal {
+  background: white;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 15px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  background: #f1f4f7;
+  color: #102a43;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  width: 65px;
+  height: 65px;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.marketplace-modal h2 {
+  font-size: 23px;
+  color: #102a43;
+  margin: 16px 0 10px;
+}
+
+.marketplace-modal > p {
+  font-size: 12px;
+  color: #62748a;
+  line-height: 1.8;
+}
+
+.marketplace-modal h4 {
+  color: #102a43;
+  font-size: 13px;
+  margin-top: 23px;
+}
+
+.profile-services {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #536579;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.demo-notice {
+  background: #fff7e8;
+  color: #805500 !important;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 10px !important;
+  margin: 18px 0;
+}
+
+.full-button {
+  width: 100%;
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.enquiry-modal form {
+  margin-top: 20px;
+}
+
+.enquiry-modal form label {
+  margin-top: 15px;
+}
+
+.enquiry-modal textarea {
+  resize: vertical;
+}
+
+.success-message {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.success-icon {
+  width: 55px;
+  height: 55px;
+  margin: auto;
+  background: #e7f5ed;
+  color: #16a36a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.success-message p {
+  color: #62748a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .installer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .marketplace-search {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .marketplace-search-button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 550px) {
+  .marketplace-section {
+    padding: 65px 5%;
+  }
+
+  .marketplace-search {
+    grid-template-columns: 1fr;
+    padding: 17px;
+  }
+
+  .marketplace-search-button {
+    grid-column: auto;
+  }
+
+  .installer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marketplace-toolbar {
+    align-items: flex-start;
+  }
+
+  .marketplace-toolbar h3 {
+    font-size: 17px;
+  }
+
+  .marketplace-partner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 20px;
+  }
+
+  .marketplace-partner a {
+    white-space: normal;
+  }
+
+  .marketplace-modal {
+    padding: 23px 18px;
+  }
+}
+
+
+/* Balanced marketplace layout */
+.marketplace-section {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.marketplace-heading {
+  margin-bottom: 26px;
+}
+
+.marketplace-search {
+  padding: 17px;
+  gap: 12px;
+}
+
+.marketplace-toolbar {
+  margin: 28px 0 15px;
+}
+
+.installer-swipe-hint {
+  display: none;
+}
+
+.marketplace-partner {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .installer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .marketplace-section {
+    padding: 40px 5% 44px;
+  }
+
+  .marketplace-heading {
+    text-align: left;
+    margin: 0 0 18px;
+  }
+
+  .marketplace-heading h2 {
+    font-size: 27px;
+    line-height: 1.12;
+    letter-spacing: -0.9px;
+    margin: 8px 0;
+  }
+
+  .marketplace-heading p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .marketplace-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .marketplace-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 12px;
+    border-radius: 11px;
+  }
+
+  .search-field label {
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+
+  .search-field input {
+    min-height: 42px;
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .marketplace-search-button {
+    grid-column: 1 / -1;
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .marketplace-toolbar {
+    margin: 22px 0 12px;
+    align-items: center;
+  }
+
+  .marketplace-toolbar h3 {
+    font-size: 16px;
+  }
+
+  .marketplace-toolbar p {
+    margin-top: 3px;
+    font-size: 10px;
+  }
+
+  .clear-filters {
+    padding: 8px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .category-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 7px;
+    margin: 0 -1px 12px;
+    padding: 2px 1px 7px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .category-filter {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  .installer-swipe-hint {
+    display: block;
+    margin: 0 0 8px;
+    color: #8998a8;
+    font-size: 9px;
+  }
+
+  .installer-grid {
+    display: flex;
+    gap: 11px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 0 -5%;
+    padding: 0 5% 12px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 5%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .installer-card {
+    flex: 0 0 min(82vw, 315px);
+    scroll-snap-align: start;
+    border-radius: 11px;
+  }
+
+  .installer-card-top {
+    padding: 12px 13px 0;
+  }
+
+  .installer-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+    font-size: 17px;
+  }
+
+  .demo-badge {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  .installer-card-content {
+    padding: 10px 13px 13px;
+  }
+
+  .installer-card-content h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .installer-location {
+    font-size: 10px;
+    margin-bottom: 7px;
+  }
+
+  .installer-description {
+    min-height: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .installer-tags {
+    gap: 5px;
+    margin: 9px 0 7px;
+  }
+
+  .installer-tags span {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  .installer-services {
+    display: none;
+  }
+
+  .installer-card-footer {
+    gap: 7px;
+    margin-top: 9px;
+  }
+
+  .view-profile-button,
+  .enquiry-button {
+    min-height: 38px;
+    padding: 8px 7px;
+    font-size: 10px;
+  }
+
+  .no-results {
+    padding: 30px 12px;
+  }
+
+  .marketplace-modal {
+    max-height: calc(100dvh - 28px);
+    padding: 22px 16px;
+  }
+
+  .marketplace-modal h2 {
+    font-size: 20px;
+  }
+
+  .enquiry-modal input,
+  .enquiry-modal select,
+  .enquiry-modal textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .marketplace-search {
+    grid-template-columns: 1fr;
+  }
+
+  .marketplace-search-button {
+    grid-column: auto;
+  }
+
+  .installer-card {
+    flex-basis: 86vw;
+  }
+}

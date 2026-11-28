@@ -1,0 +1,402 @@
+
+import { useMemo, useState, type FormEvent } from 'react'
+
+import { installers, type Installer } from '../Data/Installers'
+
+import './Installermarketplace.css'
+
+const categories = [
+  'All',
+  'Residential',
+  'Commercial',
+  'Agricultural',
+]
+
+export default function InstallerMarketplace() {
+  const [search, setSearch] = useState('')
+  const [location, setLocation] = useState('')
+  const [category, setCategory] = useState('All')
+  const [selected, setSelected] = useState<Installer | null>(null)
+  const [enquiryOpen, setEnquiryOpen] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [customerName, setCustomerName] = useState('')
+  const [customerPhone, setCustomerPhone] = useState('')
+  const [customerCity, setCustomerCity] = useState('')
+  const [projectType, setProjectType] = useState('Residential')
+  const [customerMessage, setCustomerMessage] = useState('')
+
+  const filteredInstallers = useMemo(() => {
+    return installers.filter((installer) => {
+      const term = search.toLowerCase().trim()
+      const place = location.toLowerCase().trim()
+
+      const matchesSearch =
+        !term ||
+        installer.name.toLowerCase().includes(term) ||
+        installer.services.some((service) =>
+          service.toLowerCase().includes(term)
+        ) ||
+        installer.city.toLowerCase().includes(term)
+
+      const matchesLocation =
+        !place ||
+        installer.city.toLowerCase().includes(place) ||
+        installer.pincode.includes(place) ||
+        installer.state.toLowerCase().includes(place)
+
+      const matchesCategory =
+        category === 'All' ||
+        installer.category.includes(category)
+
+      return matchesSearch && matchesLocation && matchesCategory
+    })
+  }, [search, location, category])
+
+  function openEnquiry(installer: Installer) {
+    setSelected(installer)
+    setEnquiryOpen(true)
+    setSubmitted(false)
+  }
+
+  function closeDialogs() {
+    setSelected(null)
+    setEnquiryOpen(false)
+    setSubmitted(false)
+  }
+
+  function submitEnquiry(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    // Demo only: no information is sent to a server.
+    const enquiry = {
+      customerName,
+      customerPhone,
+      customerCity,
+      projectType,
+      customerMessage,
+      installer: selected?.name,
+      createdAt: new Date().toISOString(),
+    }
+
+    console.log('Demo SolarPilot enquiry:', enquiry)
+    setSubmitted(true)
+  }
+
+  return (
+    <section className="marketplace-section" id="installers">
+      <div className="marketplace-container">
+
+        <div className="marketplace-heading">
+          <span className="marketplace-eyebrow">
+            SOLARPILOT PROFESSIONAL NETWORK
+          </span>
+          <h2>Find your solar installer.</h2>
+          <p>
+            Discover solar professionals and explore solutions
+            for your home, business or farm.
+          </p>
+        </div>
+
+        <div className="marketplace-search">
+          <div className="search-field">
+            <label htmlFor="installer-search">What are you looking for?</label>
+            <input
+              id="installer-search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Solar installer, rooftop solar..."
+            />
+          </div>
+
+          <div className="search-field">
+            <label htmlFor="installer-location">City or PIN code</label>
+            <input
+              id="installer-location"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              placeholder="e.g. Pune or 431001"
+            />
+          </div>
+
+          <button
+            className="marketplace-search-button"
+            onClick={() => {
+              document.getElementById('installer-results')?.scrollIntoView({
+                behavior: 'smooth',
+              })
+            }}
+          >
+            Search Professionals ↗
+          </button>
+        </div>
+
+        <div className="marketplace-toolbar">
+          <div>
+            <h3>Explore professionals</h3>
+            <p>
+              {filteredInstallers.length} demonstration profiles found
+            </p>
+          </div>
+
+          <button
+            className="clear-filters"
+            onClick={() => {
+              setSearch('')
+              setLocation('')
+              setCategory('All')
+            }}
+          >
+            Reset filters
+          </button>
+        </div>
+
+        <div className="category-filters" aria-label="Filter by category">
+          {categories.map((item) => (
+            <button
+              key={item}
+              className={
+                category === item
+                  ? 'category-filter active'
+                  : 'category-filter'
+              }
+              onClick={() => setCategory(item)}
+              aria-pressed={category === item}
+            >
+              {item === 'All' ? '✦ ' : ''}
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <p className="installer-swipe-hint">Swipe to explore professionals</p>
+
+        <div className="installer-grid" id="installer-results">
+          {filteredInstallers.map((installer) => (
+            <article className="installer-card" key={installer.id}>
+              <div className="installer-card-top">
+                <div className="installer-avatar">
+                  {installer.name.charAt(0)}
+                </div>
+                <span className="demo-badge">Demo listing</span>
+              </div>
+
+              <div className="installer-card-content">
+                <h3>{installer.name}</h3>
+
+                <p className="installer-location">
+                  <span>⌖</span> {installer.city}, {installer.state}
+                </p>
+
+                <p className="installer-description">
+                  {installer.description}
+                </p>
+
+                <div className="installer-tags">
+                  {installer.category.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+
+                <div className="installer-services">
+                  {installer.services.slice(0, 3).map((service) => (
+                    <span key={service}>✓ {service}</span>
+                  ))}
+                </div>
+
+                <div className="installer-card-footer">
+                  <button
+                    className="view-profile-button"
+                    onClick={() => setSelected(installer)}
+                  >
+                    View Profile ↗
+                  </button>
+                  <button
+                    className="enquiry-button"
+                    onClick={() => openEnquiry(installer)}
+                  >
+                    Enquire
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {filteredInstallers.length === 0 && (
+          <div className="no-results">
+            <div>⌕</div>
+            <h3>No matching professionals found</h3>
+            <p>Try another city, PIN code or service category.</p>
+            <button
+              className="view-profile-button"
+              onClick={() => {
+                setSearch('')
+                setLocation('')
+                setCategory('All')
+              }}
+            >
+              Clear all filters
+            </button>
+          </div>
+        )}
+
+      </div>
+
+      {selected && !enquiryOpen && (
+        <div className="marketplace-overlay" onClick={closeDialogs}>
+          <div
+            className="marketplace-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="modal-close" onClick={closeDialogs}>
+              ✕
+            </button>
+
+            <div className="profile-avatar">
+              {selected.name.charAt(0)}
+            </div>
+
+            <span className="demo-badge">Demo listing · Not verified</span>
+            <h2 id="profile-title">{selected.name}</h2>
+            <p className="installer-location">
+              {selected.city}, {selected.state} · {selected.pincode}
+            </p>
+
+            <p>{selected.description}</p>
+
+            <h4>Categories</h4>
+            <div className="installer-tags">
+              {selected.category.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+
+            <h4>Services offered</h4>
+            <div className="profile-services">
+              {selected.services.map((service) => (
+                <span key={service}>✓ {service}</span>
+              ))}
+            </div>
+
+            <p className="demo-notice">
+              This is sample profile information. Real contact details
+              and verification will be available after onboarding.
+            </p>
+
+            <button
+              className="marketplace-search-button full-button"
+              onClick={() => openEnquiry(selected)}
+            >
+              Send Project Enquiry ↗
+            </button>
+          </div>
+        </div>
+      )}
+
+      {enquiryOpen && selected && (
+        <div className="marketplace-overlay" onClick={closeDialogs}>
+          <div
+            className="marketplace-modal enquiry-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="enquiry-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="modal-close" onClick={closeDialogs}>
+              ✕
+            </button>
+
+            {!submitted ? (
+              <>
+                <span className="marketplace-eyebrow">
+                  CUSTOMER ENQUIRY
+                </span>
+                <h2 id="enquiry-title">Tell us about your project.</h2>
+                <p>Selected professional: {selected.name}</p>
+
+                <form onSubmit={submitEnquiry}>
+                  <label htmlFor="customer-name">Your name</label>
+                  <input
+                    id="customer-name"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Enter your name"
+                  />
+
+                  <label htmlFor="customer-phone">Mobile number</label>
+                  <input
+                    id="customer-phone"
+                    type="tel"
+                    required
+                    pattern="[6-9][0-9]{9}"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    placeholder="10-digit Indian mobile number"
+                  />
+
+                  <label htmlFor="customer-city">Your city / PIN code</label>
+                  <input
+                    id="customer-city"
+                    required
+                    value={customerCity}
+                    onChange={(e) => setCustomerCity(e.target.value)}
+                    placeholder="Your location"
+                  />
+
+                  <label htmlFor="project-type">Project category</label>
+                  <select
+                    id="project-type"
+                    value={projectType}
+                    onChange={(e) => setProjectType(e.target.value)}
+                  >
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                    <option>Agricultural</option>
+                  </select>
+
+                  <label htmlFor="customer-message">
+                    Project requirements
+                  </label>
+                  <textarea
+                    id="customer-message"
+                    value={customerMessage}
+                    onChange={(e) => setCustomerMessage(e.target.value)}
+                    placeholder="Describe your solar requirements..."
+                    rows={3}
+                  />
+
+                  <button type="submit" className="marketplace-search-button full-button">
+                    Submit Demo Enquiry ↗
+                  </button>
+                </form>
+                <p className="demo-notice">
+                  Demonstration only. This form does not send or store
+                  your information on a server.
+                </p>
+              </>
+            ) : (
+              <div className="success-message">
+                <div className="success-icon">✓</div>
+                <h2>Enquiry demo completed!</h2>
+                <p>
+                  Your form interaction worked. No real installer has
+                  received this enquiry yet.
+                </p>
+                <button
+                  className="marketplace-search-button full-button"
+                  onClick={closeDialogs}
+                >
+                  Back to Marketplace
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
