@@ -1,7 +1,7 @@
 
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 
-import { installers, type Installer } from '../Data/Installers'
+import { installers, type Installer } from "./Installers"
 
 import './Installermarketplace.css'
 
@@ -62,7 +62,33 @@ export default function InstallerMarketplace() {
     setSelected(null)
     setEnquiryOpen(false)
     setSubmitted(false)
+    setCustomerName('')
+    setCustomerPhone('')
+    setCustomerCity('')
+    setProjectType('Residential')
+    setCustomerMessage('')
   }
+
+  const dialogOpen = selected !== null
+  const closeRef = useRef<HTMLButtonElement | null>(null)
+  const closeDialogsRef = useRef(closeDialogs)
+  closeDialogsRef.current = closeDialogs
+
+  // Escape closes, page behind does not scroll, focus moves into the dialog.
+  useEffect(() => {
+    if (!dialogOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeDialogsRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+    }
+  }, [dialogOpen, enquiryOpen])
 
   function submitEnquiry(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -90,14 +116,20 @@ export default function InstallerMarketplace() {
           <span className="marketplace-eyebrow">
             SOLARPILOT PROFESSIONAL NETWORK
           </span>
-          <h2>Find your solar installer.</h2>
+          <h1>Find your solar installer.</h1>
           <p>
             Discover solar professionals and explore solutions
             for your home, business or farm.
           </p>
         </div>
 
-        <div className="marketplace-search">
+        <form
+          className="marketplace-search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            document.getElementById('installer-results')?.scrollIntoView({ behavior: 'smooth' })
+          }}
+        >
           <div className="search-field">
             <label htmlFor="installer-search">What are you looking for?</label>
             <input
@@ -118,17 +150,10 @@ export default function InstallerMarketplace() {
             />
           </div>
 
-          <button
-            className="marketplace-search-button"
-            onClick={() => {
-              document.getElementById('installer-results')?.scrollIntoView({
-                behavior: 'smooth',
-              })
-            }}
-          >
+          <button type="submit" className="marketplace-search-button">
             Search Professionals ↗
           </button>
-        </div>
+        </form>
 
         <div className="marketplace-toolbar">
           <div>
@@ -139,6 +164,7 @@ export default function InstallerMarketplace() {
           </div>
 
           <button
+            type="button"
             className="clear-filters"
             onClick={() => {
               setSearch('')
@@ -153,6 +179,7 @@ export default function InstallerMarketplace() {
         <div className="category-filters" aria-label="Filter by category">
           {categories.map((item) => (
             <button
+              type="button"
               key={item}
               className={
                 category === item
@@ -205,12 +232,14 @@ export default function InstallerMarketplace() {
 
                 <div className="installer-card-footer">
                   <button
+                    type="button"
                     className="view-profile-button"
                     onClick={() => setSelected(installer)}
                   >
                     View Profile ↗
                   </button>
                   <button
+                    type="button"
                     className="enquiry-button"
                     onClick={() => openEnquiry(installer)}
                   >
@@ -251,7 +280,7 @@ export default function InstallerMarketplace() {
             aria-labelledby="profile-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="modal-close" onClick={closeDialogs}>
+            <button className="modal-close" ref={closeRef} type="button" aria-label="Close" onClick={closeDialogs}>
               ✕
             </button>
 
@@ -305,7 +334,7 @@ export default function InstallerMarketplace() {
             aria-labelledby="enquiry-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="modal-close" onClick={closeDialogs}>
+            <button className="modal-close" ref={closeRef} type="button" aria-label="Close" onClick={closeDialogs}>
               ✕
             </button>
 
