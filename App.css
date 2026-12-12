@@ -200,7 +200,7 @@ main:focus, main:focus-visible { outline: none; }
 .page {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 48px 20px 72px;
+  padding: 48px 20px 40px;
 }
 .page-head { max-width: 720px; margin-bottom: 32px; }
 .page-head h1 { margin: 12px 0 12px; }
@@ -272,6 +272,7 @@ small { font-size: 0.82rem; color: var(--muted); }
   transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
 }
 .btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(0.98); }
 .btn:disabled { opacity: 0.5; }
 .btn-primary {
   background: linear-gradient(180deg, #1bb676, var(--green-d));
@@ -369,6 +370,8 @@ small { font-size: 0.82rem; color: var(--muted); }
 
 /* ---------- calculator ---------- */
 
+.calc-card small { display: block; margin-top: 12px; }
+
 .calc-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
 .calc-result { min-height: 300px; display: grid; align-content: start; gap: 12px; }
 .estimate-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -431,7 +434,7 @@ small { font-size: 0.82rem; color: var(--muted); }
 
 /* ---------- footer ---------- */
 
-.footer { margin-top: 72px; padding: 56px max(20px, calc((100% - var(--maxw)) / 2)) 28px; background: var(--navy); color: #c4d3e0; }
+.footer { margin-top: 40px; padding: 56px max(20px, calc((100% - var(--maxw)) / 2)) 28px; background: var(--navy); color: #c4d3e0; }
 .footer-main { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
 .footer .brand { color: #fff; }
 .footer-brand p { margin-top: 12px; color: #93a9bc; max-width: 30ch; }
@@ -490,7 +493,7 @@ small { font-size: 0.82rem; color: var(--muted); }
   .page { padding: 28px 16px 48px; }
   .card { padding: 18px; }
   .navbar { padding: 0 16px; }
-  .footer { margin-top: 48px; padding: 40px 16px calc(28px + var(--bottom-nav-h)); }
+  .footer { margin-top: 32px; padding: 40px 16px calc(28px + var(--bottom-nav-h)); }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
   .footer-brand { grid-column: 1 / -1; }
   .cta-band { margin: 0 16px; padding: 28px 22px; }
@@ -549,3 +552,7 @@ small { font-size: 0.82rem; color: var(--muted); }
   .footer-main { grid-template-columns: 1fr; }
   .btn { padding: 0 16px; }
 }
+
+/* gentle entrance when a page opens (switched off automatically for reduced motion in index.css) */
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+main > * { animation: page-in 0.35s ease both; }

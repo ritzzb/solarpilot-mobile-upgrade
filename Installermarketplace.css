@@ -1,5 +1,5 @@
 .marketplace-section {
-  padding: 85px 7%;
+  padding: 64px 7% 48px;
   background: #ffffff;
   scroll-margin-top: 75px;
 }
@@ -770,4 +770,9 @@
   .installer-card {
     flex-basis: 86vw;
   }
+}
+
+@media (max-width: 560px) {
+  .marketplace-search { grid-template-columns: 1fr; }
+  .marketplace-section { padding-bottom: 32px; }
 }

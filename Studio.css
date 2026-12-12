@@ -113,6 +113,32 @@
 /* 3D view */
 .studio-left { display: grid; gap: 16px; min-width: 0; }
 .view3d h2 { margin-bottom: 12px; }
-.view3d-canvas { width: 100%; height: auto; margin-bottom: 14px; border-radius: 12px; background: #eaf3f7; }
+.view3d-canvas { width: 100%; height: auto; margin-bottom: 8px; border-radius: 12px; background: #eaf3f7; cursor: grab; touch-action: pan-y; }
+.view3d-canvas:active { cursor: grabbing; }
+.view3d-hint { margin-bottom: 14px; }
+.view3d-play { margin: 4px 0 6px; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 0.92rem; }
 .check input { width: 22px; height: 22px; accent-color: var(--green); }
+
+/* quote card */
+.quote-total { display: grid; gap: 2px; margin-bottom: 14px; padding: 14px 16px; border-radius: 14px; background: var(--green-l); }
+.quote-total span { font-size: 0.82rem; font-weight: 700; color: var(--ink-2); }
+.quote-total strong { font-size: 1.25rem; letter-spacing: -0.02em; color: var(--green-d); }
+.quote-table { width: 100%; margin-bottom: 12px; border-collapse: collapse; font-size: 0.9rem; }
+.quote-table th, .quote-table td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.quote-table thead th { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.quote-table td strong { display: block; font-weight: 700; }
+.quote-table td small { display: block; }
+.quote-table .num { text-align: right; white-space: nowrap; }
+.quote-table tfoot th, .quote-table tfoot td { border-bottom: 0; font-weight: 800; padding-top: 14px; }
+.quote-card .btn { margin-top: 12px; }
+.print-only { display: none; }
+
+@media print {
+  body * { visibility: hidden; }
+  .quote-print, .quote-print * { visibility: visible; }
+  .quote-print { position: absolute; left: 0; top: 0; width: 100%; border: 0; box-shadow: none; padding: 0; }
+  .quote-print .no-print { display: none; }
+  .quote-print .print-only { display: block; }
+  .quote-image { width: 100%; height: auto; margin: 12px 0; border-radius: 8px; }
+}

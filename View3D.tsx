@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
 import type { Facing, LayoutResult, Mounting, Pt } from './layout'
 import { buildScene, project, shadowPoint, southVector, sunPosition } from './scene3d'
@@ -18,10 +18,11 @@ const H = 600
 const LATITUDE = 20 // central India; the sun path is an average, not a site study
 
 function fmtHour(h: number) {
-  const whole = Math.floor(h)
-  const mins = h % 1 ? '30' : '00'
+  let whole = Math.floor(h)
+  let mins = Math.round((h - whole) * 60)
+  if (mins === 60) { whole += 1; mins = 0 }
   const suffix = whole >= 12 ? 'pm' : 'am'
-  return `${whole > 12 ? whole - 12 : whole}:${mins} ${suffix}`
+  return `${whole > 12 ? whole - 12 : whole}:${String(mins).padStart(2, '0')} ${suffix}`
 }
 
 export default function View3D({ result, polygon, ppm, mounting, tiltDeg, slopeLenM, facing }: Props) {
@@ -29,6 +30,30 @@ export default function View3D({ result, polygon, ppm, mounting, tiltDeg, slopeL
   const [angle, setAngle] = useState(30)
   const [hour, setHour] = useState(12)
   const [shadows, setShadows] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const dragX = useRef<number | null>(null)
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+  // Play: sweep the sun from 7 am to 5 pm, then start again.
+  useEffect(() => {
+    if (!playing) return
+    const id = window.setInterval(() => setHour((h) => (h >= 17 ? 7 : Math.min(17, h + 0.25))), 100)
+    return () => window.clearInterval(id)
+  }, [playing])
+
+  function onDown(e: ReactPointerEvent<HTMLCanvasElement>) {
+    dragX.current = e.clientX
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  function onMove(e: ReactPointerEvent<HTMLCanvasElement>) {
+    if (dragX.current === null) return
+    const dx = e.clientX - dragX.current
+    dragX.current = e.clientX
+    setAngle((a) => (((a + dx * 0.6) % 360) + 360) % 360)
+  }
+  function onUp() {
+    dragX.current = null
+  }
 
   const scene = useMemo(
     () => buildScene({ result, polygon, ppm, mounting, tiltDeg, slopeLenM }),
@@ -119,13 +144,15 @@ export default function View3D({ result, polygon, ppm, mounting, tiltDeg, slopeL
         }
         ctx.stroke()
       }
+      // a thin dark edge under the glass gives the panel thickness
+      poly(p.top.map((c) => sc(c.x, c.y, c.z - 0.05 * ppm)), '#0a2036')
       poly(p.top.map((c) => sc(c.x, c.y, c.z)), '#143b63', 'rgba(255,255,255,0.75)', 1)
     }
 
     ctx.fillStyle = sun ? '#324a5f' : '#ffffff'
     ctx.font = '600 20px Inter, system-ui, sans-serif'
     ctx.fillText(sun ? `Sun ${Math.round((sun.elev * 180) / Math.PI)}° above the horizon` : 'The sun is down at this hour', 20, 34)
-  }, [scene, angle, shadows, sun])
+  }, [scene, angle, shadows, sun, ppm])
 
   return (
     <section className="card view3d" aria-label="3D view">
@@ -136,16 +163,31 @@ export default function View3D({ result, polygon, ppm, mounting, tiltDeg, slopeL
         width={W}
         height={H}
         role="img"
-        aria-label={`3D view of ${result.count} panels. Rotated ${angle} degrees, sun at ${fmtHour(hour)}.`}
+        aria-label={`3D view of ${result.count} panels. Rotated ${Math.round(angle)} degrees, sun at ${fmtHour(hour)}.`}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
       />
+      <p className="muted view3d-hint">Drag the picture left or right to rotate it.</p>
       <div className="field">
-        <label htmlFor="v3-rot">Rotate: {angle}°</label>
-        <input id="v3-rot" type="range" min={0} max={359} value={angle} onChange={(e) => setAngle(Number(e.target.value))} />
+        <label htmlFor="v3-rot">Rotate: {Math.round(angle)}°</label>
+        <input id="v3-rot" type="range" min={0} max={359} value={Math.round(angle)} onChange={(e) => setAngle(Number(e.target.value))} />
       </div>
       <div className="field">
         <label htmlFor="v3-hour">Sun at: {fmtHour(hour)}</label>
-        <input id="v3-hour" type="range" min={7} max={17} step={0.5} value={hour} onChange={(e) => setHour(Number(e.target.value))} />
+        <input id="v3-hour" type="range" min={7} max={17} step={0.25} value={hour} onChange={(e) => { setPlaying(false); setHour(Number(e.target.value)) }} />
       </div>
+      <button
+        type="button"
+        className="btn btn-outline btn-sm view3d-play"
+        onClick={() => setPlaying(!playing)}
+        disabled={reduceMotion}
+        aria-pressed={playing}
+        title={reduceMotion ? 'Animation is off because your device asks for reduced motion' : undefined}
+      >
+        {playing ? '❚❚ Pause the sun' : '▶ Play the sun across the day'}
+      </button>
       <label className="check">
         <input type="checkbox" checked={shadows} onChange={(e) => setShadows(e.target.checked)} />
         Show shadows

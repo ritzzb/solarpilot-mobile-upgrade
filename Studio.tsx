@@ -25,6 +25,8 @@ import {
   type Pt,
 } from './layout'
 import { Link, useRoute } from './router'
+import { buildQuote } from './quote'
+import QuoteCard from './QuoteCard'
 import View3D from './View3D'
 
 import './Studio.css'
@@ -412,6 +414,15 @@ export default function Studio() {
     [result, cfg.mounting],
   )
 
+  const quote = useMemo(
+    () =>
+      result && structure
+        ? buildQuote({ kWp: result.kWp, panelCount: result.count, panelWatts: panel.watts, structure })
+        : null,
+    [result, structure, panel.watts],
+  )
+  const [printImg, setPrintImg] = useState('')
+
   const scaleMeters = scaleMethod === 'line' ? refMeters : 0
 
   // Step-specific hint, and bring the photo into view on phones.
@@ -625,6 +636,13 @@ export default function Studio() {
       a.click()
       setTimeout(() => URL.revokeObjectURL(url), 2000)
     }, 'image/png')
+  }
+
+  function printQuote() {
+    const out = renderExport()
+    setPrintImg(out ? out.toDataURL('image/png') : '')
+    // let React paint the picture into the quote before the print dialog opens
+    setTimeout(() => window.print(), 200)
   }
 
   function save() {
@@ -918,6 +936,15 @@ export default function Studio() {
                     <Link className="btn btn-ghost" to="/installers">Find installers ↗</Link>
                   </div>
                 </section>
+
+                {quote && result && (
+                  <QuoteCard
+                    quote={quote}
+                    image={printImg}
+                    onPrint={printQuote}
+                    summary={`${result.count} panels · ${result.kWp.toFixed(2)} kWp · ${Math.round(result.areaM2)} m² marked`}
+                  />
+                )}
 
                 <section className="card settings-card">
                   <h2>Adjust</h2>
