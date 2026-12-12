@@ -42,6 +42,7 @@ npm run build
 
 - `layout.ts`: the panel layout engine (pure maths, no UI)
 - `Studio.tsx` / `Studio.css`: Design Studio screen
+- `View3D.tsx` + `scene3d.ts`: 3D view with rotate and sun-time sliders (plain canvas, no 3D library)
 - `auth.tsx`, `supabase.ts`, `router.tsx`, `designs.ts`: sign-in, client, routing, saved designs
 - `App.tsx` / `App.css`: shell, navigation and the design tokens used everywhere
 - `Home.tsx`, `CalculatorPage.tsx`, `Partners.tsx`, `Login.tsx`, `Profile.tsx`: pages

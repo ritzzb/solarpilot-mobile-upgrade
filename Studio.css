@@ -102,7 +102,6 @@
 
 @media (min-width: 1020px) {
   .studio-work { grid-template-columns: minmax(0, 1fr) 390px; }
-  .studio-stage { position: sticky; top: calc(var(--nav-h) + 16px); }
 }
 
 @media (max-width: 720px) {
@@ -110,3 +109,10 @@
   .studio-stage { padding: 8px; }
   .studio-steps li { font-size: 0.8rem; padding-right: 10px; }
 }
+
+/* 3D view */
+.studio-left { display: grid; gap: 16px; min-width: 0; }
+.view3d h2 { margin-bottom: 12px; }
+.view3d-canvas { width: 100%; height: auto; margin-bottom: 14px; border-radius: 12px; background: #eaf3f7; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 0.92rem; }
+.check input { width: 22px; height: 22px; accent-color: var(--green); }

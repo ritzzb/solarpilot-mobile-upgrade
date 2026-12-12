@@ -25,6 +25,7 @@ import {
   type Pt,
 } from './layout'
 import { Link, useRoute } from './router'
+import View3D from './View3D'
 
 import './Studio.css'
 
@@ -769,6 +770,7 @@ export default function Studio() {
 
       {step !== 'start' && (
         <div className="studio-work">
+          <div className="studio-left">
           <div className="studio-stage">
             <canvas
               ref={canvasRef}
@@ -787,6 +789,18 @@ export default function Studio() {
                   : 'Photo workspace. Tap to mark the corners of your area.'
               }
             />
+          </div>
+            {step === 'layout' && result && result.count > 0 && ppm && (
+              <View3D
+                result={result}
+                polygon={polygon}
+                ppm={ppm}
+                mounting={cfg.mounting}
+                tiltDeg={cfg.tiltDeg}
+                slopeLenM={result.orientation === 'portrait' ? panel.l : panel.w}
+                facing={cfg.facing}
+              />
+            )}
           </div>
 
           <aside className="studio-panel">
