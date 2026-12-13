@@ -1,0 +1,38 @@
+/* 3D Studio (Phase 1) */
+
+.studio3d { max-width: var(--maxw); margin: 0 auto; }
+
+.s3d-stage {
+  position: relative;
+  height: clamp(340px, 62vh, 620px);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #cfe8f7, #eaf5f1);
+  box-shadow: var(--shadow);
+}
+
+.s3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+.s3d-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.s3d-note { margin-top: 16px; font-size: 0.9rem; }
+
+.s3d-message { max-width: 560px; }
+.s3d-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+@media (max-width: 650px) {
+  .s3d-stage { height: clamp(300px, 55vh, 460px); border-radius: var(--radius); }
+}
