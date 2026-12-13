@@ -556,3 +556,9 @@ small { font-size: 0.82rem; color: var(--muted); }
 /* gentle entrance when a page opens (switched off automatically for reduced motion in index.css) */
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 main > * { animation: page-in 0.35s ease both; }
+
+/* PM Surya Ghar updates */
+.updates ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.updates li { padding: 10px 0; border-bottom: 1px solid var(--line, #e3e8e4); }
+.updates li small { display: block; margin-top: 2px; font-size: 13px; opacity: .7; }
+.updates a { overflow-wrap: anywhere; }

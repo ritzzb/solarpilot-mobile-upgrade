@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { Link } from './router'
+import SchemeUpdates from './SchemeUpdates'
 
 export default function CalculatorPage() {
   const [bill, setBill] = useState('3000')
@@ -88,6 +89,8 @@ export default function CalculatorPage() {
           )}
         </div>
       </div>
+
+      <SchemeUpdates />
     </div>
   )
 }
