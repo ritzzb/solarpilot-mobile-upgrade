@@ -1,4 +1,6 @@
 import {
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useMemo,
@@ -24,15 +26,19 @@ import {
   type Orientation,
   type Pt,
 } from './layout'
+import { buildFrame, renderSatellite, TILE_CREDIT, type LatLng } from './mapArea'
 import { Link, useRoute } from './router'
 import { buildQuote } from './quote'
 import QuoteCard from './QuoteCard'
 import { saveHandoff } from './studio3d/handoff'
 import View3D from './View3D'
 
+// Leaflet is only downloaded when someone opens the map.
+const MapPicker = lazy(() => import('./MapPicker'))
+
 import './Studio.css'
 
-type Step = 'start' | 'mark' | 'scale' | 'layout'
+type Step = 'start' | 'map' | 'mark' | 'scale' | 'layout'
 type SiteType = 'rooftop' | 'farm' | 'commercial'
 type ScaleMethod = 'line' | 'area'
 
@@ -372,6 +378,7 @@ export default function Studio() {
   const [busy, setBusy] = useState(false)
   const [dropping, setDropping] = useState(false)
   const [tick, setTick] = useState(0)
+  const [mapBg, setMapBg] = useState(false)
 
   // pixels per metre
   const ppm = useMemo(() => {
@@ -430,19 +437,20 @@ export default function Studio() {
   useEffect(() => {
     const hints: Record<Step, string> = {
       start: '',
+      map: 'Zoom in on your roof or field, then tap its corners.',
       mark: 'Photo ready. Tap the corners of your roof or field.',
       scale: 'Now give us one real measurement so panels are the right size.',
       layout: 'Layout ready. Adjust the settings below to compare options.',
     }
     setStatus(hints[step])
-    if (step === 'start') return
+    if (step === 'start' || step === 'map') return
     canvasRef.current?.parentElement?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }, [step])
 
   // redraw
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas || step === 'start') return
+    if (!canvas || step === 'start' || step === 'map') return
     const rect = canvas.getBoundingClientRect()
     const k = rect.width > 0 ? Math.max(0.6, size.w / rect.width) : 1
     paint(canvas, { bg, size, ppm, polygon, scalePts, scaleMeters, step, mounting: cfg.mounting, result, handles: true }, k)
@@ -465,6 +473,7 @@ export default function Studio() {
     try {
       const canvas = await loadPhoto(file)
       setBg(canvas)
+      setMapBg(false)
       setSize({ w: canvas.width, h: canvas.height })
       setPolygon([])
       setScalePts([])
@@ -488,6 +497,27 @@ export default function Studio() {
     void handleFile(e.dataTransfer.files?.[0])
   }
 
+  async function handleMapDone(points: LatLng[]) {
+    setError('')
+    setBusy(true)
+    try {
+      const frame = buildFrame(points)
+      const sat = await renderSatellite(frame)
+      setBg(sat)
+      setMapBg(!!sat)
+      setSize({ w: frame.width, h: frame.height })
+      setManualPpm(frame.ppm)
+      setPolygon(frame.polygon)
+      setScalePts([])
+      setCfg((c) => ({ ...c, facing: 'south-down' })) // satellite maps have north at the top
+      setStep('layout')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not use that area. Please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   function startManual() {
     setError('')
     const maxSide = Math.max(manualW, manualL)
@@ -495,6 +525,7 @@ export default function Studio() {
     const w = Math.round(manualW * p + 120)
     const h = Math.round(manualL * p + 120)
     setBg(null)
+    setMapBg(false)
     setSize({ w, h })
     setManualPpm(p)
     setPolygon([
@@ -515,6 +546,7 @@ export default function Studio() {
   function reset() {
     setStep('start')
     setBg(null)
+    setMapBg(false)
     setPolygon([])
     setScalePts([])
     setManualPpm(null)
@@ -673,8 +705,8 @@ export default function Studio() {
 
   const set = <K extends keyof Cfg>(key: K, value: Cfg[K]) => setCfg((c) => ({ ...c, [key]: value }))
 
-  const stepNames = ['Photo', 'Mark area', 'Set scale', 'Layout']
-  const stepIndex = step === 'start' ? 0 : step === 'mark' ? 1 : step === 'scale' ? 2 : 3
+  const stepNames = ['Start', 'Mark area', 'Set scale', 'Layout']
+  const stepIndex = step === 'start' ? 0 : step === 'map' || step === 'mark' ? 1 : step === 'scale' ? 2 : 3
   const aspect = size.w / size.h
 
   return (
@@ -683,8 +715,8 @@ export default function Studio() {
         <span className="eyebrow">DESIGN STUDIO</span>
         <h1>See solar panels on your roof or farm.</h1>
         <p>
-          Upload a top-view photo, mark your space, and SolarPilot fits panels and mounting
-          structures for you. Your photo stays on your device.
+          Find your place on the satellite map, mark your space, and SolarPilot fits panels and
+          mounting structures for you. You can also upload your own photo, which stays on your device.
         </p>
       </header>
 
@@ -733,7 +765,16 @@ export default function Studio() {
           </section>
 
           <section className="card">
-            <h2>2 · Upload a photo</h2>
+            <h2>2 · Find your place on the map</h2>
+            <div className="start-map">
+              <p>Search your address or village, zoom in on the satellite view and tap the corners of your roof or field. No photo or measuring needed.</p>
+              <button type="button" className="btn btn-primary" onClick={() => setStep('map')}>
+                Open satellite map
+              </button>
+            </div>
+
+            <details className="start-alt">
+              <summary>Prefer to upload a photo or type measurements?</summary>
             <div
               className={dropping ? 'dropzone dropping' : 'dropzone'}
               onDragOver={(e) => {
@@ -774,12 +815,14 @@ export default function Studio() {
                 Build layout
               </button>
             </div>
+            </details>
           </section>
 
           <section className="card privacy-card">
             <h2>Private by design</h2>
             <ul className="tick-list">
               <li>Your photo is processed in your browser and is never uploaded.</li>
+              <li>On the map, your search and the area you view are requested from the map providers (OpenStreetMap search, satellite imagery). The corners you mark are not sent to SolarPilot.</li>
               <li>Location data inside the photo (EXIF) is removed automatically.</li>
               <li>Saved designs keep only a small preview and the numbers, on this device.</li>
             </ul>
@@ -787,7 +830,13 @@ export default function Studio() {
         </div>
       )}
 
-      {step !== 'start' && (
+      {step === 'map' && (
+        <Suspense fallback={<p className="muted" role="status">Loading map…</p>}>
+          <MapPicker busy={busy} onDone={(pts) => void handleMapDone(pts)} onBack={() => setStep('start')} />
+        </Suspense>
+      )}
+
+      {step !== 'start' && step !== 'map' && (
         <div className="studio-work">
           <div className="studio-left">
           <div className="studio-stage">
@@ -808,18 +857,8 @@ export default function Studio() {
                   : 'Photo workspace. Tap to mark the corners of your area.'
               }
             />
+            {mapBg && <p className="map-credit muted">{TILE_CREDIT}</p>}
           </div>
-            {step === 'layout' && result && result.count > 0 && ppm && (
-              <View3D
-                result={result}
-                polygon={polygon}
-                ppm={ppm}
-                mounting={cfg.mounting}
-                tiltDeg={cfg.tiltDeg}
-                slopeLenM={result.orientation === 'portrait' ? panel.l : panel.w}
-                facing={cfg.facing}
-              />
-            )}
             {step === 'layout' && result && result.count > 0 && ppm && (
               <div className="card studio3d-cta">
                 <h2>See it in the new 3D Studio</h2>
@@ -849,6 +888,17 @@ export default function Studio() {
                   Open 3D Studio ↗
                 </a>
               </div>
+            )}
+            {step === 'layout' && result && result.count > 0 && ppm && (
+              <View3D
+                result={result}
+                polygon={polygon}
+                ppm={ppm}
+                mounting={cfg.mounting}
+                tiltDeg={cfg.tiltDeg}
+                slopeLenM={result.orientation === 'portrait' ? panel.l : panel.w}
+                facing={cfg.facing}
+              />
             )}
           </div>
 
