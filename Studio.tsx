@@ -27,6 +27,7 @@ import {
 import { Link, useRoute } from './router'
 import { buildQuote } from './quote'
 import QuoteCard from './QuoteCard'
+import { saveHandoff } from './studio3d/handoff'
 import View3D from './View3D'
 
 import './Studio.css'
@@ -818,6 +819,36 @@ export default function Studio() {
                 slopeLenM={result.orientation === 'portrait' ? panel.l : panel.w}
                 facing={cfg.facing}
               />
+            )}
+            {step === 'layout' && result && result.count > 0 && ppm && (
+              <div className="card studio3d-cta">
+                <h2>See it in the new 3D Studio</h2>
+                <p className="muted">Opens in a new tab with real panels, structure legs and a sun slider. This page stays as it is.</p>
+                <a
+                  className="btn btn-outline"
+                  href="#/studio3d"
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() =>
+                    saveHandoff({
+                      polygon,
+                      pxPerMeter: ppm,
+                      panel: { w: panel.w, l: panel.l, watts: panel.watts },
+                      mounting: cfg.mounting,
+                      tiltDeg: cfg.tiltDeg,
+                      setbackM: cfg.setbackM,
+                      gapM: cfg.gapM,
+                      sunElevDeg: 30,
+                      orientation: cfg.orientation,
+                      facing: cfg.facing,
+                      laneEvery: cfg.laneEvery,
+                      laneWidthM: cfg.laneWidthM,
+                    })
+                  }
+                >
+                  Open 3D Studio ↗
+                </a>
+              </div>
             )}
           </div>
 
