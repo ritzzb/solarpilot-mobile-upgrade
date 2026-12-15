@@ -12,7 +12,7 @@ const solutions = [
 ]
 
 const steps = [
-  { number: '01', title: 'Upload', desc: 'Add a top-view photo of your roof or land, or type its size.' },
+  { number: '01', title: 'Find', desc: 'Search your address on the satellite map. You can also upload a photo or type the size.' },
   { number: '02', title: 'Mark', desc: 'Tap the corners of the space that can hold panels.' },
   { number: '03', title: 'Preview', desc: 'See panels and structures placed for you, with the system size.' },
   { number: '04', title: 'Connect', desc: 'Share your plan with a solar professional and compare options.' },
@@ -75,8 +75,8 @@ export default function Home() {
             Plan your solar. <span>See it on your own roof.</span>
           </h1>
           <p className="lead">
-            Upload a photo of your rooftop, farm or commercial space and watch panels and structures
-            fit into it. Then connect with trusted solar professionals.
+            Find your rooftop, farm or commercial space on the satellite map and watch panels and
+            structures fit into it. Then connect with trusted solar professionals.
           </p>
           <div className="hero-actions">
             <Link to="/studio" className="btn btn-primary btn-lg">Try the Design Studio ↗</Link>
@@ -84,7 +84,7 @@ export default function Home() {
           </div>
           <ul className="hero-points">
             <li>Free to use</li>
-            <li>Photo stays on your device</li>
+            <li>Your layout stays on your device</li>
             <li>No sign-up needed</li>
           </ul>
         </div>
@@ -112,7 +112,7 @@ export default function Home() {
       <section className="section">
         <div className="section-heading">
           <span className="eyebrow">Solutions</span>
-          <h2>One platform. Every solar space.</h2>
+          <h2>One platform for every solar space.</h2>
           <p>Choose what you want to power and start planning in minutes.</p>
         </div>
         <div className="service-grid">
@@ -134,7 +134,7 @@ export default function Home() {
         </div>
         <div className="teaser-copy">
           <span className="eyebrow">Design Studio</span>
-          <h2>From photo to panel layout in a minute.</h2>
+          <h2>From map to panel layout in a minute.</h2>
           <p>
             Mark your roof or field and SolarPilot places panels, spaces the rows so they do not
             shade each other, and lists the structure you would need.
@@ -152,7 +152,7 @@ export default function Home() {
       <section className="section how-section">
         <div className="section-heading">
           <span className="eyebrow">How it works</span>
-          <h2>Your journey, made simpler.</h2>
+          <h2>Four steps from roof to installer.</h2>
         </div>
         <div className="steps-grid">
           {steps.map((step) => (
@@ -169,7 +169,7 @@ export default function Home() {
         <div>
           <span className="eyebrow eyebrow-light">Grow with SolarPilot</span>
           <h2>Are you a solar professional?</h2>
-          <p>Build your visibility, meet customers who already have a plan, and grow your solar business.</p>
+          <p>Meet customers who already have a plan, with a profile that shows your services and service area.</p>
         </div>
         <Link to="/partners" className="btn btn-light btn-lg">Join the solar network ↗</Link>
       </section>

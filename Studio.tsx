@@ -1060,7 +1060,7 @@ export default function Studio() {
                       <div className="field">
                         <label htmlFor="tilt">Tilt: {cfg.tiltDeg}°</label>
                         <input id="tilt" type="range" min={5} max={30} value={cfg.tiltDeg} onChange={(e) => set('tiltDeg', Number(e.target.value))} />
-                        <small>Lower tilt fits more panels. 10–20° suits most of India.</small>
+                        <small>Lower tilt fits more panels. 10 to 20° suits most of India.</small>
                       </div>
                       <div className="field">
                         <label htmlFor="facing">Where is south in your photo?</label>
