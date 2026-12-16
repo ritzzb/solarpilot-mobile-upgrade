@@ -54,3 +54,8 @@
 .start-alt { margin-top: 14px; }
 .start-alt summary { cursor: pointer; font-weight: 700; color: var(--ink-2); padding: 6px 0; }
 .start-alt[open] summary { margin-bottom: 8px; }
+
+.mp-warning { padding: 10px 12px; border-radius: var(--radius-s); background: #fff4e0; border: 1px solid #f1c27a; color: #6a4300; }
+.mp-layers { display: inline-flex; width: fit-content; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.mp-layers button { min-height: 40px; padding: 0 16px; border: 0; background: #fff; font: inherit; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.mp-layers button[aria-pressed='true'] { background: var(--green); color: #fff; }

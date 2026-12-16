@@ -16,6 +16,9 @@ type Props = {
 type Place = { name: string; lat: number; lng: number }
 
 const MAX_POINTS = 24
+const STREET_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+const STREET_CREDIT = '© OpenStreetMap contributors'
+type Basemap = 'satellite' | 'street'
 
 function areaM2(points: LatLng[]): number {
   if (points.length < 3) return 0
@@ -28,6 +31,9 @@ export default function MapPicker({ busy, onDone, onBack }: Props) {
   const el = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
   const layerRef = useRef<L.LayerGroup | null>(null)
+  const baseRef = useRef<Record<Basemap, L.TileLayer> | null>(null)
+  const [basemap, setBasemap] = useState<Basemap>('satellite')
+  const [tileNotice, setTileNotice] = useState('')
   const [points, setPoints] = useState<LatLng[]>([])
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Place[]>([])
@@ -38,7 +44,30 @@ export default function MapPicker({ busy, onDone, onBack }: Props) {
   useEffect(() => {
     if (!el.current) return
     const map = L.map(el.current, { zoomControl: true, worldCopyJump: true }).setView([22.5, 79], 5)
-    L.tileLayer(TILE_URL, { maxZoom: 20, maxNativeZoom: 19, attribution: TILE_CREDIT }).addTo(map)
+    const satellite = L.tileLayer(TILE_URL, { maxZoom: 20, maxNativeZoom: 19, attribution: TILE_CREDIT })
+    const street = L.tileLayer(STREET_URL, { maxZoom: 20, maxNativeZoom: 19, attribution: STREET_CREDIT })
+    satellite.addTo(map)
+    baseRef.current = { satellite, street }
+
+    // If satellite tiles never load (blocked network, provider down), say so and fall back to the street map.
+    let loaded = 0
+    let failed = 0
+    satellite.on('tileload', () => {
+      loaded += 1
+    })
+    satellite.on('tileerror', () => {
+      failed += 1
+      if (loaded === 0 && failed >= 4) {
+        setBasemap('street')
+        setTileNotice('Satellite images could not load here (your network or browser may be blocking them). Showing the street map instead. You can still mark your area.')
+      }
+    })
+    street.on('tileerror', () => {
+      if (!street.options.className) {
+        street.options.className = 'failed'
+        setTileNotice('No map images could load. Check your internet connection or try another browser.')
+      }
+    })
     const layer = L.layerGroup().addTo(map)
     mapRef.current = map
     layerRef.current = layer
@@ -51,8 +80,19 @@ export default function MapPicker({ busy, onDone, onBack }: Props) {
       map.remove()
       mapRef.current = null
       layerRef.current = null
+      baseRef.current = null
     }
   }, [])
+
+  // switch between satellite and street layers
+  useEffect(() => {
+    const map = mapRef.current
+    const bases = baseRef.current
+    if (!map || !bases) return
+    const [on, off] = basemap === 'satellite' ? [bases.satellite, bases.street] : [bases.street, bases.satellite]
+    if (map.hasLayer(off)) map.removeLayer(off)
+    if (!map.hasLayer(on)) on.addTo(map).bringToBack()
+  }, [basemap])
 
   // draw corners and outline whenever they change
   useEffect(() => {
@@ -142,6 +182,7 @@ export default function MapPicker({ busy, onDone, onBack }: Props) {
       </form>
 
       {message && <p className="mp-message" role="status">{message}</p>}
+      {tileNotice && <p className="mp-message mp-warning" role="alert">{tileNotice}</p>}
       {results.length > 0 && (
         <ul className="mp-results" aria-label="Search results">
           {results.map((r) => (
@@ -151,6 +192,11 @@ export default function MapPicker({ busy, onDone, onBack }: Props) {
           ))}
         </ul>
       )}
+
+      <div className="mp-layers" role="group" aria-label="Map type">
+        <button type="button" aria-pressed={basemap === 'satellite'} onClick={() => setBasemap('satellite')}>Satellite</button>
+        <button type="button" aria-pressed={basemap === 'street'} onClick={() => setBasemap('street')}>Street map</button>
+      </div>
 
       <div ref={el} className="mp-map" role="application" aria-label="Satellite map. Tap to mark the corners of your roof or field." />
 
