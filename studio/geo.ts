@@ -64,10 +64,6 @@ export function bbox(points: Pt[]) {
   return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) }
 }
 
-export function centroidOfBox(points: Pt[]): Pt {
-  const b = bbox(points)
-  return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }
-}
 
 function orient(o: Pt, a: Pt, b: Pt) {
   return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
