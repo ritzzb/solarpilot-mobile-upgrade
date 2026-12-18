@@ -1,4 +1,4 @@
-import Art from './art/Art'
+import Photo from './art/Photo'
 
 const benefits = [
   { icon: '◎', title: 'Be found', text: 'Get listed where customers are already searching for installers in their city.' },
@@ -15,7 +15,7 @@ export default function Partners() {
           <h1>Grow your solar business with SolarPilot.</h1>
           <p>Installers, EPCs, technicians and suppliers: join a network built around customers who have a plan.</p>
         </header>
-        <Art kind="network" />
+        <Photo name="partners" art="network" alt="Solar installers working together on a project" />
       </div>
 
       <div className="benefit-grid">

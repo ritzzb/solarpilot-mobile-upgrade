@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
-import Art, { type ArtKind } from './art/Art'
+import { type ArtKind } from './art/Art'
+import Photo from './art/Photo'
 import { Link } from './router'
 
 import './Home.css'
@@ -219,7 +220,7 @@ export default function Home() {
         <div className="service-grid">
           {solutions.map((s) => (
             <article className="service-card" key={s.title}>
-              <Art kind={s.art} className="service-art" />
+              <Photo name={s.art as 'rooftop' | 'commercial' | 'farm' | 'installer'} art={s.art} alt={`${s.title}: solar panels installed`} className="service-art" />
               <span className="service-tag">{s.tag}</span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
