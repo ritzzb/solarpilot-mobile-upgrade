@@ -12,7 +12,7 @@ const solutions = [
 ]
 
 const steps = [
-  { number: '01', title: 'Find', desc: 'Search your address on the satellite map. You can also upload a photo or type the size.' },
+  { number: '01', title: 'Find', desc: 'Search your address on the satellite map. You can also upload a photo of your roof.' },
   { number: '02', title: 'Mark', desc: 'Tap the corners of the space that can hold panels.' },
   { number: '03', title: 'Preview', desc: 'See panels and structures placed for you, with the system size.' },
   { number: '04', title: 'Connect', desc: 'Share your plan with a solar professional and compare options.' },

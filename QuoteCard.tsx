@@ -1,3 +1,4 @@
+import './QuoteCard.css'
 import { rupees, type Quote } from './quote'
 
 type Props = {

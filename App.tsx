@@ -10,16 +10,14 @@ import Login from './Login'
 import Partners from './Partners'
 import Profile from './Profile'
 import { Link, useRoute } from './router'
-import Studio from './Studio'
-import Studio3DRoute from './studio3d/Studio3DRoute'
+import StudioPage from './studio/StudioPage'
 
 type Page = { title: string; element: ReactNode }
 
 const pages: Record<string, Page> = {
   '/': { title: 'SolarPilot | Plan solar on your roof or farm', element: <Home /> },
   '/installers': { title: 'Find solar installers | SolarPilot', element: <InstallerMarketplace /> },
-  '/studio': { title: 'Design Studio | SolarPilot', element: <Studio /> },
-  '/studio3d': { title: '3D Studio | SolarPilot', element: <Studio3DRoute /> },
+  '/studio': { title: 'Design Studio | SolarPilot', element: <StudioPage /> },
   '/calculator': { title: 'Solar calculator | SolarPilot', element: <CalculatorPage /> },
   '/partners': { title: 'For partners | SolarPilot', element: <Partners /> },
   '/login': { title: 'Sign in | SolarPilot', element: <Login /> },

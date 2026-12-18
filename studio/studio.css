@@ -1,0 +1,654 @@
+/* Design Studio. Mobile first: map on top, controls below. Uses the site tokens from App.css. */
+
+.sp {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  color: var(--ink);
+}
+
+.sp h1 {
+  margin: 4px 0 12px;
+  font-size: clamp(1.35rem, 4.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.sp h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.sp-head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* ---------- site chooser ---------- */
+.sp-sites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sp-sites button {
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.sp-sites button strong {
+  font-size: 0.9rem;
+}
+
+.sp-sites button span {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sp-sites button[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green-l);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+/* ---------- layout ---------- */
+.sp-body {
+  display: grid;
+  gap: 16px;
+}
+
+.sp-stage {
+  min-width: 0;
+}
+
+.sp-side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+/* ---------- toolbar ---------- */
+.sp-bar {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sp-seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  justify-self: start;
+  padding: 3px;
+  background: #e9eff4;
+  border-radius: 999px;
+}
+
+.sp-seg button {
+  min-width: 72px;
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sp-seg button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--navy);
+}
+
+.sp-seg button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sp-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sp-tools button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.sp-tools button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--green-d);
+  border-color: var(--green-d);
+}
+
+.sp-tools button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- canvas ---------- */
+.sp-canvas {
+  position: relative;
+  height: min(62vh, 520px);
+  min-height: 340px;
+  overflow: hidden;
+  background: #dfe7ee;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.sp-map-wrap,
+.sp-map {
+  position: absolute;
+  inset: 0;
+}
+
+.sp-map {
+  touch-action: none;
+}
+
+.sp-loading,
+.sp-empty {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.sp-empty h3 {
+  margin: 0 0 6px;
+}
+
+.sp-empty p {
+  margin: 0;
+  max-width: 34ch;
+}
+
+.sp-overlay {
+  position: absolute;
+  z-index: 800;
+}
+
+.sp-search {
+  top: 8px;
+  left: 8px;
+  right: 8px;
+}
+
+.sp-search form {
+  display: flex;
+  gap: 6px;
+}
+
+.sp-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+}
+
+.sp-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: #fff;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+}
+
+.sp-results {
+  margin: 6px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow);
+}
+
+.sp-results button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sp-results button:hover {
+  background: var(--green-l);
+}
+
+.sp-layers {
+  left: 8px;
+  bottom: 24px;
+  display: inline-grid;
+  grid-auto-flow: column;
+  padding: 3px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: var(--shadow-s);
+}
+
+.sp-layers button {
+  min-height: 36px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sp-layers button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--navy);
+}
+
+.sp-warning {
+  left: 8px;
+  right: 8px;
+  bottom: 68px;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: #6b3d00;
+  background: #fff4d9;
+  border: 1px solid #f0cf86;
+  border-radius: var(--radius-s);
+}
+
+/* map vertex dots */
+.sp-dot {
+  background: none;
+  border: 0;
+}
+
+.sp-dot span {
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.sp-dot-roof span {
+  background: var(--green-d);
+}
+
+.sp-dot-obstacle span {
+  background: #c2410c;
+}
+
+/* ---------- buttons ---------- */
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #cfd9e2;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.sp-btn:hover:not(:disabled) {
+  background: #f1f6f9;
+}
+
+.sp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sp-btn-primary {
+  color: #fff;
+  background: var(--green-d);
+  border-color: var(--green-d);
+}
+
+.sp-btn-primary:hover:not(:disabled) {
+  background: #0b6c45;
+}
+
+.sp-icon-btn {
+  width: 44px;
+  padding: 0;
+}
+
+.sp-file {
+  position: relative;
+}
+
+.sp-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sp-file:focus-within,
+.sp button:focus-visible,
+.sp a:focus-visible,
+.sp input:focus-visible,
+.sp select:focus-visible,
+.sp summary:focus-visible {
+  outline: 3px solid #1d6fd6;
+  outline-offset: 2px;
+}
+
+/* ---------- under the canvas ---------- */
+.sp-under {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sp-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sp-status {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--green-d);
+}
+
+.sp-slider {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.sp-slider input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--green-d);
+}
+
+/* ---------- side cards ---------- */
+.sp-card {
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-s);
+}
+
+.sp-card > summary {
+  min-height: 32px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sp-card[open] > summary {
+  margin-bottom: 10px;
+}
+
+.sp-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sp-summary div {
+  display: grid;
+}
+
+.sp-summary strong {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.sp-summary span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sp-summary .sp-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  background: #fff4d9;
+  box-shadow: none;
+}
+
+.sp-field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+
+.sp-field > span {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.sp-field small {
+  color: var(--muted);
+}
+
+.sp-field select,
+.sp-field input[type='number'] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #cfd9e2;
+  border-radius: var(--radius-s);
+}
+
+.sp-field input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--green-d);
+}
+
+.sp-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sp-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.sp-photo {
+  display: grid;
+  gap: 10px;
+}
+
+.sp-photo img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+
+.sp-export {
+  display: grid;
+  gap: 8px;
+}
+
+.sp-fine {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+/* ---------- wider screens ---------- */
+@media (min-width: 640px) {
+  .sp-sites button span {
+    display: block;
+  }
+}
+
+@media (min-width: 980px) {
+  .sp {
+    padding-top: 24px;
+  }
+
+  .sp-head {
+    grid-template-columns: 1fr minmax(360px, 560px);
+    align-items: end;
+  }
+
+  .sp-body {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+
+  .sp-stage {
+    position: sticky;
+    top: calc(var(--nav-h) + 12px);
+  }
+
+  .sp-bar {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sp-tools {
+    grid-template-columns: repeat(4, 96px);
+  }
+
+  .sp-canvas {
+    height: min(68vh, 640px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .sp-head,
+  .sp-stage,
+  .sp-side > :not(.quote-card, .quote) {
+    display: none !important;
+  }
+}
+
+/* Leaflet draws vectors on a canvas. The site-wide canvas max-width rule would squash it to nothing. */
+.sp-map .leaflet-overlay-pane canvas {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* keep the zoom buttons clear of the search row */
+.sp-map .leaflet-top.leaflet-left {
+  top: 60px;
+}
+
+/* phones: get the map above the fold */
+@media (max-width: 639px) {
+  .sp {
+    padding-top: 10px;
+  }
+
+  .sp-head h1 {
+    display: none;
+  }
+
+  .sp-head {
+    margin-bottom: 10px;
+  }
+
+  .sp-sites button {
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+
+  .sp-canvas {
+    height: min(56vh, 460px);
+    min-height: 300px;
+  }
+}
