@@ -1,3 +1,5 @@
+import Art from './art/Art'
+
 const benefits = [
   { icon: '◎', title: 'Be found', text: 'Get listed where customers are already searching for installers in their city.' },
   { icon: '▤', title: 'Meet ready customers', text: 'Customers arrive with a roof or farm layout, so the first conversation is about real numbers.' },
@@ -7,11 +9,14 @@ const benefits = [
 export default function Partners() {
   return (
     <div className="page">
-      <header className="page-head">
-        <span className="eyebrow">For partners</span>
-        <h1>Grow your solar business with SolarPilot.</h1>
-        <p>Installers, EPCs, technicians and suppliers: join a network built around customers who have a plan.</p>
-      </header>
+      <div className="head-with-art">
+        <header className="page-head">
+          <span className="eyebrow">For partners</span>
+          <h1>Grow your solar business with SolarPilot.</h1>
+          <p>Installers, EPCs, technicians and suppliers: join a network built around customers who have a plan.</p>
+        </header>
+        <Art kind="network" />
+      </div>
 
       <div className="benefit-grid">
         {benefits.map((b) => (

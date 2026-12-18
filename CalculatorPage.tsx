@@ -1,3 +1,4 @@
+import Art from './art/Art'
 import BillEstimate from './calculators/BillEstimate'
 import CostTool from './calculators/CostTool'
 import PowerTool from './calculators/PowerTool'
@@ -19,11 +20,14 @@ export default function CalculatorPage() {
 
   return (
     <div className="page">
-      <header className="page-head">
-        <span className="eyebrow">Solar calculators</span>
-        <h1>{current.title}</h1>
-        <p>{current.text}</p>
-      </header>
+      <div className="head-with-art">
+        <header className="page-head">
+          <span className="eyebrow">Solar calculators</span>
+          <h1>{current.title}</h1>
+          <p>{current.text}</p>
+        </header>
+        <Art kind={({ bill: 'bill', size: 'size', power: 'power', cost: 'cost' } as const)[current.id]} />
+      </div>
 
       <nav className="calc-tabs" aria-label="Calculators">
         {tools.map((t) => (

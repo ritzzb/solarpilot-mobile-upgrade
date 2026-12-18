@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 
+import Art from './art/Art'
 import { installers, type Installer } from "./Installers"
 
 import './Installermarketplace.css'
@@ -121,6 +122,7 @@ export default function InstallerMarketplace() {
             Discover solar professionals and explore solutions
             for your home, business or farm.
           </p>
+          <Art kind="installer" className="art-banner" />
         </div>
 
         <form
