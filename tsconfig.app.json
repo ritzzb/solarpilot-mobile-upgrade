@@ -22,6 +22,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["*.ts", "*.tsx", "studio3d/**/*.ts", "studio3d/**/*.tsx"],
+  "include": ["*.ts", "*.tsx", "studio/**/*.ts", "studio/**/*.tsx"],
   "exclude": ["vite.config.ts"]
 }
