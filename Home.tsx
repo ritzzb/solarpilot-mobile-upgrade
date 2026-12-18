@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react'
 
+import Art, { type ArtKind } from './art/Art'
 import { Link } from './router'
 
 import './Home.css'
 
-const solutions = [
-  { icon: '⌂', title: 'Home rooftops', desc: 'Fit panels on your terrace or sloped roof and see the size of system you can host.', tag: 'For homeowners', to: '/studio?site=rooftop' },
-  { icon: '▦', title: 'Commercial roofs', desc: 'Plan shops, sheds, schools and factories with safe walkways around the array.', tag: 'For businesses', to: '/studio?site=commercial' },
-  { icon: '☘', title: 'Farms and land', desc: 'Lay out ground-mount rows with tractor lanes so the land stays workable.', tag: 'For farmers', to: '/studio?site=farm' },
-  { icon: '⚡', title: 'Solar professionals', desc: 'Browse installers, EPCs and technicians and send them your project.', tag: 'Find experts', to: '/installers' },
+const solutions: { icon: string; title: string; desc: string; tag: string; to: string; art: ArtKind }[] = [
+  { icon: '⌂', title: 'Home rooftops', desc: 'Fit panels on your terrace or sloped roof and see the size of system you can host.', tag: 'For homeowners', to: '/studio?site=rooftop', art: 'rooftop' },
+  { icon: '▦', title: 'Commercial roofs', desc: 'Plan shops, sheds, schools and factories with safe walkways around the array.', tag: 'For businesses', to: '/studio?site=commercial', art: 'commercial' },
+  { icon: '☘', title: 'Farms and land', desc: 'Lay out ground-mount rows with tractor lanes so the land stays workable.', tag: 'For farmers', to: '/studio?site=farm', art: 'farm' },
+  { icon: '⚡', title: 'Solar professionals', desc: 'Browse installers, EPCs and technicians and send them your project.', tag: 'Find experts', to: '/installers', art: 'installer' },
 ]
 
 const steps = [
@@ -218,7 +219,7 @@ export default function Home() {
         <div className="service-grid">
           {solutions.map((s) => (
             <article className="service-card" key={s.title}>
-              <div className="service-icon" aria-hidden="true">{s.icon}</div>
+              <Art kind={s.art} className="service-art" />
               <span className="service-tag">{s.tag}</span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>

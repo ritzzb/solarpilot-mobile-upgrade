@@ -185,3 +185,8 @@
     order: 2;
   }
 }
+
+.service-art {
+  margin-bottom: 4px;
+  border-radius: 14px;
+}

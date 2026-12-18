@@ -1,0 +1,35 @@
+/* Illustrations scale with their box and never overflow it. */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.art-banner {
+  max-width: 440px;
+  margin: 8px auto 0;
+}
+
+/* a page heading with a picture beside it */
+.head-with-art {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.head-with-art .page-head {
+  margin-bottom: 0;
+}
+
+.head-with-art .art {
+  max-width: 420px;
+}
+
+@media (min-width: 820px) {
+  .head-with-art {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+}
