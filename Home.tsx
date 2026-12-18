@@ -18,6 +18,106 @@ const steps = [
   { number: '04', title: 'Connect', desc: 'Share your plan with a solar professional and compare options.' },
 ]
 
+const studioFlow = [
+  {
+    number: '01',
+    title: 'Find your roof on the map',
+    desc: 'Search your address and zoom in on the satellite image. No ladder, no site visit. If your area looks blurry, upload your own top-down photo instead.',
+    art: 'map',
+  },
+  {
+    number: '02',
+    title: 'Trace the roof outline',
+    desc: 'Tap each corner of the roof. Drag a dot to fix it. Then pick how many storeys the building has, so the 3D model gets the right height.',
+    art: 'outline',
+  },
+  {
+    number: '03',
+    title: 'Mark what is in the way',
+    desc: 'Draw a shape around the water tank, the stair room or any spot that must stay free. Panels keep a gap from it, and you set the gap.',
+    art: 'obstacle',
+  },
+  {
+    number: '04',
+    title: 'Fine-tune panels, then walk around it in 3D',
+    desc: 'Tap a panel to remove it, tap an empty spot to add one, drag the ones you added. Switch to 3D to see your building with the panels on top, and slide the sun from morning to evening.',
+    art: 'panels',
+  },
+  {
+    number: '05',
+    title: 'Take the numbers with you',
+    desc: 'See panel count, system size and yearly units, plus an indicative quote with a parts list. Download the plan, print it, save it to your profile or share it with an installer.',
+    art: 'quote',
+  },
+] as const
+
+type Art = (typeof studioFlow)[number]['art']
+
+function StepArt({ kind }: { kind: Art }) {
+  const panels: ReactNode[] = []
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 5; c++) {
+      const skip = kind === 'obstacle' && r === 1 && c >= 2 && c <= 3
+      if (!skip) panels.push(<rect key={`${r}${c}`} x={62 + c * 34} y={62 + r * 24} width={30} height={20} rx={2} fill="#143b63" stroke="#cfe9ff" strokeOpacity={0.7} />)
+    }
+  }
+  return (
+    <svg className="flow-art" viewBox="0 0 280 180" role="img" aria-label={`Illustration for step: ${kind}`}>
+      <rect width="280" height="180" rx="18" fill={kind === 'map' || kind === 'outline' ? '#9db98a' : '#e8f1ec'} />
+      {kind === 'map' && (
+        <>
+          <path d="M0 120 Q70 90 140 112 T280 96" stroke="#c9d8b8" strokeWidth="14" fill="none" />
+          <rect x="96" y="66" width="62" height="44" fill="#d9d4c8" />
+          <rect x="20" y="16" width="170" height="30" rx="8" fill="#fff" />
+          <rect x="30" y="26" width="90" height="10" rx="5" fill="#d5dee7" />
+          <rect x="196" y="16" width="64" height="30" rx="8" fill="#16a36a" />
+        </>
+      )}
+      {kind === 'outline' && (
+        <>
+          <rect x="96" y="66" width="86" height="54" fill="#d9d4c8" />
+          <polygon points="60,50 220,50 220,130 60,130" fill="#16a36a" fillOpacity="0.15" stroke="#16a36a" strokeWidth="3" strokeDasharray="8 6" />
+          {[[60, 50], [220, 50], [220, 130], [60, 130]].map(([x, y], i) => (
+            <g key={i}>
+              <circle cx={x} cy={y} r="12" fill="#0f7f52" stroke="#fff" strokeWidth="2" />
+              <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{i + 1}</text>
+            </g>
+          ))}
+        </>
+      )}
+      {(kind === 'obstacle' || kind === 'panels') && (
+        <>
+          <polygon points="46,44 234,44 234,142 46,142" fill="#f3f6f9" stroke="#16a36a" strokeWidth="2" strokeDasharray="8 6" />
+          {panels}
+          {kind === 'obstacle' && (
+            <polygon points="126,84 198,84 198,108 126,108" fill="#d92d20" fillOpacity="0.35" stroke="#d92d20" strokeWidth="2" />
+          )}
+          {kind === 'panels' && (
+            <>
+              <rect x="62" y="134" width="30" height="20" rx="2" fill="#2a6fbd" stroke="#ffd166" strokeWidth="2" />
+              <rect x="164" y="86" width="30" height="20" rx="2" fill="none" stroke="#fff" strokeDasharray="3 3" />
+              <circle cx="232" cy="26" r="14" fill="#ffd76a" />
+            </>
+          )}
+        </>
+      )}
+      {kind === 'quote' && (
+        <>
+          <rect x="52" y="20" width="176" height="140" rx="12" fill="#fff" stroke="#d5dee7" />
+          <text x="68" y="46" fontSize="12" fontWeight="700" fill="#0f2438">Indicative quote</text>
+          <text x="68" y="78" fontSize="22" fontWeight="700" fill="#0f7f52">10.5 kWp</text>
+          {[96, 112, 128].map((y) => (
+            <g key={y}>
+              <rect x="68" y={y} width="86" height="7" rx="3" fill="#d5dee7" />
+              <rect x="174" y={y} width="40" height="7" rx="3" fill="#e3e9ef" />
+            </g>
+          ))}
+        </>
+      )}
+    </svg>
+  )
+}
+
 function RoofIllustration({ compact = false }: { compact?: boolean }) {
   // Roof face is a trapezoid; panels are clipped to it so they always sit "on" the roof.
   const cells: ReactNode[] = []
@@ -147,6 +247,28 @@ export default function Home() {
           </ul>
           <Link to="/studio" className="btn btn-primary">Open Design Studio ↗</Link>
         </div>
+      </section>
+
+      <section className="section flow-section" aria-labelledby="flow-title">
+        <div className="section-heading">
+          <span className="eyebrow">Inside the Design Studio</span>
+          <h2 id="flow-title">How a solar layout gets made, step by step.</h2>
+          <p>Everything happens on your phone or computer. Your drawing stays on your device until you choose to save or share it.</p>
+        </div>
+        <ol className="flow-list">
+          {studioFlow.map((step) => (
+            <li className="flow-item" key={step.number}>
+              <StepArt kind={step.art} />
+              <div className="flow-copy">
+                <span className="flow-num">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="flow-note">The 3D view shows a flat roof today. Output figures are indicative. An installer checks the real roof before any work.</p>
+        <Link to="/studio" className="btn btn-primary">Try it on your roof ↗</Link>
       </section>
 
       <section className="section how-section">
