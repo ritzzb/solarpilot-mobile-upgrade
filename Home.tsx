@@ -269,7 +269,7 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <p className="flow-note">The 3D view shows a flat roof today. Output figures are indicative. An installer checks the real roof before any work.</p>
+        <p className="flow-note">The 3D view shows a flat terrace or a two-sided sloped roof. Output figures are indicative. An installer checks the real roof before any work.</p>
         <Link to="/studio" className="btn btn-primary">Try it on your roof ↗</Link>
       </section>
 

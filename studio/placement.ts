@@ -13,6 +13,7 @@ import {
 } from '../layout'
 import { polygonsNear, polyArea, type Pt } from './geo'
 import type { Edits, Settings } from './model'
+import { makeRoof, roofAllows } from './roof'
 
 /** layout.ts works in pixels. We hand it metres multiplied by this. */
 const PX = 20
@@ -128,10 +129,12 @@ export function packAuto(outline: Pt[], obstacles: Pt[][], s: Settings): AutoLay
   }
   const result = computeLayout(params)
   const fp = footprint(s, result.orientation)
+  const roof = makeRoof(outline, { shape: s.roofShape, wallM: s.buildingHeightM, slopeDeg: s.slopeDeg, southOnly: s.southSlopesOnly })
   const panels: Placed[] = []
   result.panels.forEach((p, i) => {
     const corners = p.corners.map((c) => ({ x: c.x / PX, y: c.y / PX })) as Quad
     if (obstacles.some((o) => o.length >= 3 && polygonsNear(corners, o, s.obstacleMarginM))) return
+    if (!roofAllows(roof, corners)) return
     panels.push({ id: `a${i}`, corners, centre: centreOf(corners), manual: false })
   })
   return { result, panels, ...fp }
