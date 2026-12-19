@@ -122,7 +122,7 @@ export default function InstallerMarketplace() {
             Discover solar professionals and explore solutions
             for your home, business or farm.
           </p>
-          <Photo name="installer" art="installer" alt="A solar technician installing panels on a roof" className="art-banner" />
+          <Photo name="installers" art="installer" alt="A solar technician installing panels on a roof" className="art-banner" />
         </div>
 
         <form

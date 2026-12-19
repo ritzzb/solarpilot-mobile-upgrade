@@ -5,7 +5,7 @@ import Art, { type ArtKind } from './Art'
 // Shows a real photo from public/images/<name>.jpg when the file exists.
 // If it is missing or cannot load, the matching illustration is shown instead.
 
-export const PHOTO_SLOTS = ['rooftop', 'commercial', 'farm', 'installer', 'partners'] as const
+export const PHOTO_SLOTS = ['rooftop', 'commercial', 'farm', 'installer', 'installers', 'partners'] as const
 
 export default function Photo({ name, art, alt, className = '' }: { name: (typeof PHOTO_SLOTS)[number]; art: ArtKind; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false)
