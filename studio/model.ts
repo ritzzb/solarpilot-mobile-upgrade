@@ -19,6 +19,11 @@ export type Settings = {
   buildingHeightM: number
   /** Distance kept free around each obstacle. */
   obstacleMarginM: number
+  /** Flat terrace, or a sloped roof with a ridge. Open land is always flat. */
+  roofShape: 'flat' | 'gable'
+  slopeDeg: number
+  /** On a sloped roof, keep panels off slopes that face north. */
+  southSlopesOnly: boolean
 }
 
 export const SITE_INFO: Record<SiteType, { title: string; text: string }> = {
@@ -43,6 +48,9 @@ export function defaultsFor(site: SiteType): Settings {
     laneEvery: 0,
     laneWidthM: 3,
     obstacleMarginM: 0.4,
+    roofShape: 'flat' as const,
+    slopeDeg: 22,
+    southSlopesOnly: true,
   }
   if (site === 'farm') {
     return { ...common, mounting: 'ground', tiltDeg: 20, setbackM: 1.5, laneEvery: 8, buildingHeightM: 0 }

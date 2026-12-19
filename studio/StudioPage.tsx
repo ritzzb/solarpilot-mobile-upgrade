@@ -12,6 +12,7 @@ import MapView, { type PhotoBase, type Tool } from './MapView'
 import { NO_EDITS, SITE_INFO, defaultsFor, isSiteType, type Edits, type Settings, type SiteType } from './model'
 import { loadPhoto, rotateClockwise } from './photo'
 import { applyEdits, packAuto, panelAt } from './placement'
+import { makeRoof, roofAllows, MAX_SLOPE_DEG, MIN_SLOPE_DEG } from './roof'
 import { renderSatellite } from './tiles'
 import type { GroundImage } from './Viewer3D'
 
@@ -87,6 +88,7 @@ export default function StudioPage() {
   const [view, setView] = useState<View>('map')
   const [hour, setHour] = useState(12)
   const [fitToken, setFitToken] = useState(0)
+  const [scene, setScene] = useState<'satellite' | 'plain'>('satellite')
   const [ground, setGround] = useState<GroundImage | null>(null)
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
@@ -94,12 +96,22 @@ export default function StudioPage() {
   const [photoDraft, setPhotoDraft] = useState<{ canvas: HTMLCanvasElement; widthM: string; south: string } | null>(null)
   const dragStart = useRef<{ index: number; from: Pt } | null>(null)
 
+  const isFarm = site === 'farm'
+  const sloped = !isFarm && settings.roofShape === 'gable'
   const deferred = useDeferredValue(settings)
-  const auto = useMemo(() => packAuto(outline, obstacles, deferred), [outline, obstacles, deferred])
-  const plan = useMemo(() => applyEdits(auto, outline, deferred, edits), [auto, outline, deferred, edits])
+  // sloped roofs always take flush panels, farms always stay flat
+  const eff = useMemo(
+    () => (isFarm ? { ...deferred, roofShape: 'flat' as const } : deferred.roofShape === 'gable' ? { ...deferred, mounting: 'flush' as const } : deferred),
+    [deferred, isFarm],
+  )
+  const auto = useMemo(() => packAuto(outline, obstacles, eff), [outline, obstacles, eff])
+  const plan = useMemo(() => applyEdits(auto, outline, eff, edits), [auto, outline, eff, edits])
+  const roof = useMemo(
+    () => makeRoof(outline, { shape: eff.roofShape, wallM: eff.buildingHeightM, slopeDeg: eff.slopeDeg, southOnly: eff.southSlopesOnly }),
+    [outline, eff],
+  )
 
   const hasRoof = outline.length >= 3
-  const isFarm = site === 'farm'
   const quote = useMemo(
     () => (plan.count > 0 ? buildQuote({ kWp: plan.kWp, panelCount: plan.count, panelWatts: plan.watts, structure: plan.structure }) : null),
     [plan],
@@ -187,6 +199,7 @@ export default function StudioPage() {
   function spotProblem(corners: Pt[], ignoreId?: string): string {
     if (!corners.every((c) => pointInPoly(c, outline))) return 'That panel would stick out of the roof outline.'
     if (obstacles.some((o) => o.length >= 3 && polygonsNear(corners, o, settings.obstacleMarginM))) return 'That spot is too close to an obstacle.'
+    if (!roofAllows(roof, corners)) return 'Panels must sit on one roof slope, away from the ridge' + (settings.southSlopesOnly ? ' and not on a north slope.' : '.')
     if (plan.panels.some((p) => p.id !== ignoreId && polygonsNear(corners, p.corners, 0))) return 'That spot overlaps another panel.'
     return ''
   }
@@ -407,6 +420,9 @@ export default function StudioPage() {
                   tiltDeg={settings.tiltDeg}
                   ground={ground}
                   hour={hour}
+                  roof={roof}
+                  scene={scene}
+                  chip={`${plan.count} panels, ${plan.kWp.toFixed(1)} kWp`}
                   label="Interactive 3D model of your roof with the solar panels"
                 />
               </Suspense>
@@ -441,7 +457,11 @@ export default function StudioPage() {
                 <span>Sun at <strong>{fmtHour(hour)}</strong></span>
                 <input id="sp-hour" type="range" min={7} max={17} step={0.25} value={hour} onChange={(e) => setHour(Number(e.target.value))} />
               </label>
-              <p className="sp-hint">The 3D model uses a flat roof at {isFarm ? 'ground level' : `${settings.buildingHeightM.toFixed(1)} m`}. Sun path is an average for central India, not a shading study.</p>
+              <div className="sp-seg" role="group" aria-label="3D background">
+                <button type="button" aria-pressed={scene === 'satellite'} onClick={() => setScene('satellite')}>Satellite ground</button>
+                <button type="button" aria-pressed={scene === 'plain'} onClick={() => setScene('plain')}>Lawn and trees</button>
+              </div>
+              <p className="sp-hint">The 3D model shows {sloped ? `a sloped roof (${settings.slopeDeg}°) on ${settings.buildingHeightM.toFixed(1)} m walls` : `a flat roof at ${isFarm ? 'ground level' : `${settings.buildingHeightM.toFixed(1)} m`}`}. Sun path is an average for central India, not a shading study.</p>
             </div>
           )}
           <p className="sp-status" role="status" aria-live="polite">{status}</p>
@@ -469,6 +489,28 @@ export default function StudioPage() {
                 </select>
               </label>
             )}
+            {!isFarm && (
+              <label className="sp-field">
+                <span>Roof shape</span>
+                <select value={settings.roofShape} onChange={(e) => set('roofShape', e.target.value as Settings['roofShape'])}>
+                  <option value="flat">Flat terrace</option>
+                  <option value="gable">Sloped roof (two sides)</option>
+                </select>
+              </label>
+            )}
+            {sloped && (
+              <>
+                <label className="sp-field">
+                  <span>Roof slope: <strong>{settings.slopeDeg}°</strong></span>
+                  <input type="range" min={MIN_SLOPE_DEG} max={MAX_SLOPE_DEG} step={1} value={settings.slopeDeg} onChange={(e) => set('slopeDeg', Number(e.target.value))} />
+                  <small>The ridge runs along the longest side of your outline.</small>
+                </label>
+                <label className="sp-check">
+                  <input type="checkbox" checked={settings.southSlopesOnly} onChange={(e) => set('southSlopesOnly', e.target.checked)} />
+                  <span>Panels on south-facing slopes only</span>
+                </label>
+              </>
+            )}
             <label className="sp-field">
               <span>Panel</span>
               <select value={settings.panelIdx} onChange={(e) => set('panelIdx', Number(e.target.value))}>
@@ -483,15 +525,15 @@ export default function StudioPage() {
                 <NumberField label="Width (m)" value={settings.customW} min={0.3} max={3} step={0.01} onChange={(v) => set('customW', v)} />
               </div>
             )}
-            <label className="sp-field">
+            {!sloped && <label className="sp-field">
               <span>Mounting</span>
               <select value={settings.mounting} onChange={(e) => set('mounting', e.target.value as Mounting)}>
                 <option value="tilted">Tilted frames on a flat roof</option>
                 <option value="flush">Flush on the roof</option>
                 <option value="ground">Ground-mount frames</option>
               </select>
-            </label>
-            {settings.mounting !== 'flush' && (
+            </label>}
+            {!sloped && settings.mounting !== 'flush' && (
               <label className="sp-field">
                 <span>Tilt: <strong>{settings.tiltDeg}°</strong></span>
                 <input type="range" min={0} max={35} step={1} value={settings.tiltDeg} onChange={(e) => set('tiltDeg', Number(e.target.value))} />
