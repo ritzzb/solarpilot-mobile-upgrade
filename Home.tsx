@@ -60,6 +60,7 @@ const FLOW_IMAGES: Partial<Record<Art, { file: string; alt: string }>> = {
   outline: { file: 'flow2', alt: 'Example: tracing the roof outline with numbered corner dots' },
   obstacle: { file: 'flow3', alt: 'Example: a chimney marked as an obstacle with a keep-out gap around it' },
   panels: { file: 'flow4', alt: 'Example: solar panels on a sloped roof in the 3D view with a sun slider' },
+  quote: { file: 'flow5', alt: 'Example: an indicative quote with system size, yearly units and a parts list' },
 }
 
 // Example picture for a step. If the file is missing, the drawn illustration shows instead.
