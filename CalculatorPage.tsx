@@ -19,6 +19,7 @@ const tools = [
 const PICTURES: Partial<Record<(typeof tools)[number]['id'], { file: string; alt: string }>> = {
   bill: { file: 'calc-bill', alt: 'Example result card: monthly savings, current bill and new solar bill' },
   size: { file: 'calc-size', alt: 'Example result card: recommended system size, panel count and roof area' },
+  cost: { file: 'calc-cost', alt: 'Example result card: project cost, PM Surya Ghar subsidy, net cost and payback' },
   power: { file: 'calc-power', alt: 'Example result card: daily power output with a sunlight curve' },
 }
 
