@@ -190,3 +190,14 @@
   margin-bottom: 4px;
   border-radius: 14px;
 }
+
+.flow-photo,
+.hero-photo {
+  display: block;
+  background: #e8f1ec;
+}
+.flow-photo {
+  border-radius: 14px;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
