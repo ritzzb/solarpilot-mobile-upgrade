@@ -9,3 +9,5 @@ partners.jpg     installers or a team at work (Partners page)
 
 If a file is missing, the site shows its illustration instead.
 Use only photos you took or that you have the right to use. Keep any credit the licence asks for.
+
+calc-bill.jpg, calc-size.jpg, calc-power.jpg   example result cards beside the calculator headings

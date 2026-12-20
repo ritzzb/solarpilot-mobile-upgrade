@@ -1,4 +1,6 @@
-import Art from './art/Art'
+import { useState } from 'react'
+
+import Art, { type ArtKind } from './art/Art'
 import BillEstimate from './calculators/BillEstimate'
 import CostTool from './calculators/CostTool'
 import PowerTool from './calculators/PowerTool'
@@ -14,6 +16,20 @@ const tools = [
   { id: 'cost', label: 'EPC cost', title: 'What will the project cost?', text: 'Build up the cost, add your margin and GST, and see the price, payback and a timeline.' },
 ] as const
 
+const PICTURES: Partial<Record<(typeof tools)[number]['id'], { file: string; alt: string }>> = {
+  bill: { file: 'calc-bill', alt: 'Example result card: monthly savings, current bill and new solar bill' },
+  size: { file: 'calc-size', alt: 'Example result card: recommended system size, panel count and roof area' },
+  power: { file: 'calc-power', alt: 'Example result card: daily power output with a sunlight curve' },
+}
+
+// Example result card beside the heading. If the file is missing, the drawn illustration shows instead.
+function ToolPicture({ id, art }: { id: (typeof tools)[number]['id']; art: ArtKind }) {
+  const [failed, setFailed] = useState<string[]>([])
+  const pic = PICTURES[id]
+  if (!pic || failed.includes(id)) return <Art kind={art} />
+  return <img className="photo calc-photo" src={`${import.meta.env.BASE_URL}images/${pic.file}.jpg`} alt={pic.alt} width={1000} height={750} decoding="async" onError={() => setFailed((f) => [...f, id])} />
+}
+
 export default function CalculatorPage() {
   const { params } = useRoute()
   const current = tools.find((t) => t.id === params.get('tool')) ?? tools[0]
@@ -26,7 +42,7 @@ export default function CalculatorPage() {
           <h1>{current.title}</h1>
           <p>{current.text}</p>
         </header>
-        <Art kind={({ bill: 'bill', size: 'size', power: 'power', cost: 'cost' } as const)[current.id]} />
+        <ToolPicture id={current.id} art={({ bill: 'bill', size: 'size', power: 'power', cost: 'cost' } as const)[current.id]} />
       </div>
 
       <nav className="calc-tabs" aria-label="Calculators">
