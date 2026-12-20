@@ -9,3 +9,7 @@ partners.jpg     installers or a team at work (Partners page)
 
 If a file is missing, the site shows its illustration instead.
 Use only photos you took or that you have the right to use. Keep any credit the licence asks for.
+
+hero.jpg         Home page top picture (example design image)
+flow1.jpg to flow4.jpg   Home page "Inside the Design Studio" steps 1 to 4
+These are AI generated example images, shown as examples, not real projects.

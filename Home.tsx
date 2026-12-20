@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { type ArtKind } from './art/Art'
 import Photo from './art/Photo'
@@ -54,6 +54,43 @@ const studioFlow = [
 ] as const
 
 type Art = (typeof studioFlow)[number]['art']
+
+const FLOW_IMAGES: Partial<Record<Art, { file: string; alt: string }>> = {
+  map: { file: 'flow1', alt: 'Example: searching an address on the satellite map and finding the roof' },
+  outline: { file: 'flow2', alt: 'Example: tracing the roof outline with numbered corner dots' },
+  obstacle: { file: 'flow3', alt: 'Example: a chimney marked as an obstacle with a keep-out gap around it' },
+  panels: { file: 'flow4', alt: 'Example: solar panels on a sloped roof in the 3D view with a sun slider' },
+}
+
+// Example picture for a step. If the file is missing, the drawn illustration shows instead.
+function StepPicture({ kind }: { kind: Art }) {
+  const [failed, setFailed] = useState(false)
+  const img = FLOW_IMAGES[kind]
+  if (!img || failed) return <StepArt kind={kind} />
+  return <img className="flow-art flow-photo" src={`${import.meta.env.BASE_URL}images/${img.file}.jpg`} alt={img.alt} width={1200} height={750} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+}
+
+function HeroVisual() {
+  const [failed, setFailed] = useState(false)
+  if (!failed)
+    return (
+      <div className="hero-visual">
+        <img className="illus hero-photo" src={`${import.meta.env.BASE_URL}images/hero.jpg`} alt="Example: a home with solar panels fitted on a sloped roof, with the system size shown" width={1200} height={675} decoding="async" onError={() => setFailed(true)} />
+      </div>
+    )
+  return (
+    <div className="hero-visual">
+      <RoofIllustration />
+      <div className="floating-card" aria-hidden="true">
+        <span className="floating-icon">☀</span>
+        <div>
+          <strong>Your roof, planned</strong>
+          <small>Panels fitted for you</small>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function StepArt({ kind }: { kind: Art }) {
   const panels: ReactNode[] = []
@@ -191,16 +228,7 @@ export default function Home() {
           </ul>
         </div>
 
-        <div className="hero-visual">
-          <RoofIllustration />
-          <div className="floating-card" aria-hidden="true">
-            <span className="floating-icon">☀</span>
-            <div>
-              <strong>Your roof, planned</strong>
-              <small>Panels fitted for you</small>
-            </div>
-          </div>
-        </div>
+        <HeroVisual />
       </section>
 
       <section className="trust-strip" aria-label="SolarPilot community">
@@ -260,7 +288,7 @@ export default function Home() {
         <ol className="flow-list">
           {studioFlow.map((step) => (
             <li className="flow-item" key={step.number}>
-              <StepArt kind={step.art} />
+              <StepPicture kind={step.art} />
               <div className="flow-copy">
                 <span className="flow-num">{step.number}</span>
                 <h3>{step.title}</h3>
