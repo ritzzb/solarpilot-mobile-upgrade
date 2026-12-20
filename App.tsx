@@ -9,6 +9,7 @@ import InstallerMarketplace from './Installermarketplace'
 import Login from './Login'
 import Partners from './Partners'
 import Profile from './Profile'
+import VendorPage from './VendorPage'
 import { Link, useRoute } from './router'
 import StudioPage from './studio/StudioPage'
 
@@ -20,6 +21,7 @@ const pages: Record<string, Page> = {
   '/studio': { title: 'Design Studio | SolarPilot', element: <StudioPage /> },
   '/calculator': { title: 'Solar calculator | SolarPilot', element: <CalculatorPage /> },
   '/partners': { title: 'For partners | SolarPilot', element: <Partners /> },
+  '/vendor': { title: 'Partner profile | SolarPilot', element: <VendorPage /> },
   '/login': { title: 'Sign in | SolarPilot', element: <Login /> },
   '/profile': { title: 'Your profile | SolarPilot', element: <Profile /> },
 }

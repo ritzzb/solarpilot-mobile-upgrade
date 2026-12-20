@@ -1,6 +1,6 @@
 
 export type Installer = {
-  id: number
+  id: number | string
   name: string
   city: string
   state: string

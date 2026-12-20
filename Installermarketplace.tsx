@@ -2,7 +2,11 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 
 import Photo from './art/Photo'
-import { installers, type Installer } from "./Installers"
+import { useAuth } from './auth'
+import { loadDesigns } from './designs'
+import { installers as demoInstallers, type Installer } from "./Installers"
+import { Link } from './router'
+import { loadVerifiedVendors, sendRequest } from './vendors'
 
 import './Installermarketplace.css'
 
@@ -25,6 +29,24 @@ export default function InstallerMarketplace() {
   const [customerCity, setCustomerCity] = useState('')
   const [projectType, setProjectType] = useState('Residential')
   const [customerMessage, setCustomerMessage] = useState('')
+  const [real, setReal] = useState<Installer[]>([])
+  const [designId, setDesignId] = useState('')
+  const [trap, setTrap] = useState('')
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
+  const opened = useRef(0)
+  const { user } = useAuth()
+
+  // verified partners from the database come first, then the sample listings
+  useEffect(() => {
+    let live = true
+    void loadVerifiedVendors().then((list) => live && setReal(list))
+    return () => {
+      live = false
+    }
+  }, [])
+  const installers = useMemo(() => [...real, ...demoInstallers], [real])
+  const myDesigns = useMemo(() => (user && !user.demo ? loadDesigns(user.id) : []), [user])
 
   const filteredInstallers = useMemo(() => {
     return installers.filter((installer) => {
@@ -51,12 +73,19 @@ export default function InstallerMarketplace() {
 
       return matchesSearch && matchesLocation && matchesCategory
     })
-  }, [search, location, category])
+  }, [installers, search, location, category])
 
   function openEnquiry(installer: Installer) {
     setSelected(installer)
     setEnquiryOpen(true)
     setSubmitted(false)
+    setSendError('')
+    opened.current = Date.now()
+    if (user && !customerName) {
+      setCustomerName(user.profile.fullName)
+      setCustomerPhone(user.profile.phone)
+      setCustomerCity(user.profile.city)
+    }
   }
 
   function closeDialogs() {
@@ -68,6 +97,9 @@ export default function InstallerMarketplace() {
     setCustomerCity('')
     setProjectType('Residential')
     setCustomerMessage('')
+    setDesignId('')
+    setTrap('')
+    setSendError('')
   }
 
   const dialogOpen = selected !== null
@@ -91,21 +123,35 @@ export default function InstallerMarketplace() {
     }
   }, [dialogOpen, enquiryOpen])
 
-  function submitEnquiry(e: FormEvent<HTMLFormElement>) {
+  async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (!selected) return
 
-    // Demo only: no information is sent to a server.
-    const enquiry = {
-      customerName,
-      customerPhone,
-      customerCity,
-      projectType,
-      customerMessage,
-      installer: selected?.name,
-      createdAt: new Date().toISOString(),
+    // sample listings: nothing is sent
+    if (selected.demo || typeof selected.id !== 'string') {
+      setSubmitted(true)
+      return
     }
-
-    console.log('Demo SolarPilot enquiry:', enquiry)
+    // bots fill the hidden field or submit within a second
+    if (trap || Date.now() - opened.current < 3000) {
+      setSubmitted(true)
+      return
+    }
+    const design = myDesigns.find((d) => d.id === designId)
+    setSending(true)
+    setSendError('')
+    const err = await sendRequest({
+      vendorId: selected.id.replace(/^v:/, ''),
+      name: customerName,
+      phone: customerPhone,
+      city: customerCity,
+      projectType,
+      message: customerMessage,
+      kwp: design ? design.kWp : null,
+      panels: design ? design.panels : null,
+    })
+    setSending(false)
+    if (err) return setSendError(err)
     setSubmitted(true)
   }
 
@@ -290,7 +336,7 @@ export default function InstallerMarketplace() {
               {selected.name.charAt(0)}
             </div>
 
-            <span className="demo-badge">Demo listing · Not verified</span>
+            <span className="demo-badge">{selected.demo ? 'Demo listing · Not verified' : 'Verified partner'}</span>
             <h2 id="profile-title">{selected.name}</h2>
             <p className="installer-location">
               {selected.city}, {selected.state} · {selected.pincode}
@@ -312,10 +358,12 @@ export default function InstallerMarketplace() {
               ))}
             </div>
 
-            <p className="demo-notice">
-              This is sample profile information. Real contact details
-              and verification will be available after onboarding.
-            </p>
+            {selected.demo && (
+              <p className="demo-notice">
+                This is sample profile information. Real contact details
+                and verification will be available after onboarding.
+              </p>
+            )}
 
             <button
               className="marketplace-search-button full-button"
@@ -348,6 +396,11 @@ export default function InstallerMarketplace() {
                 <h2 id="enquiry-title">Tell us about your project.</h2>
                 <p>Selected professional: {selected.name}</p>
 
+                {!selected.demo && !user ? (
+                  <p className="demo-notice">
+                    Please <Link to="/login?next=/installers">sign in</Link> to send your project to this installer. It keeps the installers free of spam.
+                  </p>
+                ) : (
                 <form onSubmit={submitEnquiry}>
                   <label htmlFor="customer-name">Your name</label>
                   <input
@@ -400,22 +453,43 @@ export default function InstallerMarketplace() {
                     rows={3}
                   />
 
-                  <button type="submit" className="marketplace-search-button full-button">
-                    Submit Demo Enquiry ↗
+                  {!selected.demo && myDesigns.length > 0 && (
+                    <>
+                      <label htmlFor="attach-design">Attach a saved design (optional)</label>
+                      <select id="attach-design" value={designId} onChange={(e) => setDesignId(e.target.value)}>
+                        <option value="">No design</option>
+                        {myDesigns.map((d) => (
+                          <option key={d.id} value={d.id}>{d.name}: {d.panels} panels, {d.kWp} kWp</option>
+                        ))}
+                      </select>
+                    </>
+                  )}
+
+                  <div className="trap" aria-hidden="true">
+                    <label htmlFor="enq-site">Website</label>
+                    <input id="enq-site" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+                  </div>
+
+                  {sendError && <p className="demo-notice" role="alert">{sendError}</p>}
+                  <button type="submit" className="marketplace-search-button full-button" disabled={sending}>
+                    {selected.demo ? 'Submit Demo Enquiry ↗' : sending ? 'Sending…' : 'Send my project ↗'}
                   </button>
                 </form>
+                )}
                 <p className="demo-notice">
-                  Demonstration only. This form does not send or store
-                  your information on a server.
+                  {selected.demo
+                    ? 'Demonstration only. This form does not send or store your information on a server.'
+                    : 'Your name and number are hidden from the installer until you choose them.'}
                 </p>
               </>
             ) : (
               <div className="success-message">
                 <div className="success-icon">✓</div>
-                <h2>Enquiry demo completed!</h2>
+                <h2>{selected.demo ? 'Enquiry demo completed!' : 'Request sent!'}</h2>
                 <p>
-                  Your form interaction worked. No real installer has
-                  received this enquiry yet.
+                  {selected.demo
+                    ? 'Your form interaction worked. No real installer has received this enquiry yet.'
+                    : 'The installer can now see your project. Track it in your profile and choose them when you are ready.'}
                 </p>
                 <button
                   className="marketplace-search-button full-button"

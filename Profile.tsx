@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 
 import { PHONE_RE, cleanText, useAuth } from './auth'
 import { deleteDesign, loadDesigns, type SavedDesign } from './designs'
+import MyRequests from './MyRequests'
 import { Link, navigate } from './router'
 
 export default function Profile() {
@@ -117,6 +118,8 @@ export default function Profile() {
             </button>
           </form>
         </section>
+
+        {!user.demo && <MyRequests />}
 
         <section className="card">
           <div className="card-head">
