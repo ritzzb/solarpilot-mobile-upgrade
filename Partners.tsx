@@ -1,4 +1,5 @@
 import Photo from './art/Photo'
+import { Link } from './router'
 
 const benefits = [
   { icon: '◎', title: 'Be found', text: 'Get listed where customers are already searching for installers in their city.' },
@@ -31,8 +32,9 @@ export default function Partners() {
       <section className="cta-band">
         <div>
           <h2>Ready to join?</h2>
-          <p>Email us your business name, city and the services you offer. We will reply with the next steps.</p>
+          <p>Create a free account, add your business details and we verify your profile before customers can see it. Prefer email? Write to us.</p>
         </div>
+        <Link className="btn btn-primary btn-lg" to="/vendor">Join as a partner ↗</Link>
         <a
           className="btn btn-light btn-lg"
           href="mailto:hello@solarpilot.in?subject=SolarPilot%20Partner%20Enquiry"
