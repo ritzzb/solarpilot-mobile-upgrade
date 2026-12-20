@@ -26,7 +26,6 @@
 --   - Attack protection: enable CAPTCHA (Cloudflare Turnstile or hCaptcha) and
 --     keep the default sign-in rate limits.
 
-create extension if not exists pgcrypto;
 
 -- ---------- helpers ----------
 
@@ -41,17 +40,8 @@ as $$
   );
 $$;
 
-create or replace function public.vendor_is_verified(v uuid)
-returns boolean
-language sql stable security definer set search_path = ''
-as $$
-  select exists (select 1 from public.vendors where id = v and status = 'verified');
-$$;
-
 revoke all on function public.email_confirmed() from public;
-revoke all on function public.vendor_is_verified(uuid) from public;
 grant execute on function public.email_confirmed() to authenticated;
-grant execute on function public.vendor_is_verified(uuid) to authenticated;
 
 -- ---------- vendors ----------
 
@@ -112,6 +102,17 @@ with (security_invoker = false) as
 
 revoke all on public.vendor_listings from public;
 grant select on public.vendor_listings to anon, authenticated;
+
+-- (needs the vendors table above, so it is created here)
+create or replace function public.vendor_is_verified(v uuid)
+returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (select 1 from public.vendors where id = v and status = 'verified');
+$$;
+
+revoke all on function public.vendor_is_verified(uuid) from public;
+grant execute on function public.vendor_is_verified(uuid) to authenticated;
 
 -- ---------- design requests ----------
 
