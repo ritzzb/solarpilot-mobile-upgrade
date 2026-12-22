@@ -121,6 +121,14 @@ export default function Profile() {
 
         {!user.demo && <MyRequests />}
 
+        {!user.demo && (
+          <section className="card" aria-label="Partner sign-up">
+            <h2>Are you an installer or EPC?</h2>
+            <p>Add your business, get verified and receive project requests from customers.</p>
+            <Link to="/vendor" className="btn btn-outline">Partner profile ↗</Link>
+          </section>
+        )}
+
         <section className="card">
           <div className="card-head">
             <h2>Saved designs</h2>

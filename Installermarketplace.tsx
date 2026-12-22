@@ -169,6 +169,9 @@ export default function InstallerMarketplace() {
             for your home, business or farm.
           </p>
           <Photo name="installers" art="installer" alt="A solar technician installing panels on a roof" className="art-banner" />
+          <p className="partner-prompt">
+            Are you an installer? <Link to="/vendor">Join as a partner</Link>
+          </p>
         </div>
 
         <form
