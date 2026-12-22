@@ -136,6 +136,7 @@ function Shell() {
           </div>
           <div>
             <strong>Partners</strong>
+            <Link to="/vendor">Partner sign-up</Link>
             <Link to="/partners">Become a Partner</Link>
           </div>
           <div>
