@@ -781,3 +781,5 @@
 
 .partner-prompt { margin-top: 12px; font-size: 0.95rem; }
 .partner-prompt a { color: var(--green-d, #0f7f52); font-weight: 700; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+
+.demo-badge.verified { background: var(--green-l); color: var(--green-d); }

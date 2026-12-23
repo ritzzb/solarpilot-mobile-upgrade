@@ -2,11 +2,12 @@ import { useEffect, useState, type FormEvent } from 'react'
 
 import { EMAIL_RE, PHONE_RE, cleanText, useAuth } from './auth'
 import { Link, navigate, safeNext, useRoute } from './router'
+import { fromBadLink } from './supabase'
 
 type Mode = 'signin' | 'signup' | 'reset'
 
 export default function Login() {
-  const { user, loading, configured, signIn, signUp, resetPassword, continueDemo } = useAuth()
+  const { user, loading, configured, signIn, signUp, resetPassword, continueDemo, recovery, setNewPassword } = useAuth()
   const route = useRoute()
   const next = safeNext(route.params.get('next'))
 
@@ -18,12 +19,12 @@ export default function Login() {
   const [phone, setPhone] = useState('')
   const [city, setCity] = useState('')
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(fromBadLink ? 'That link has expired or was already used. Please ask for a new one.' : '')
   const [info, setInfo] = useState('')
 
   useEffect(() => {
-    if (!loading && user) navigate(next)
-  }, [loading, user, next])
+    if (!loading && user && !recovery) navigate(next)
+  }, [loading, user, next, recovery])
 
   function switchMode(m: Mode) {
     setMode(m)
@@ -94,6 +95,17 @@ export default function Login() {
     navigate(next)
   }
 
+  async function onNewPassword(e: FormEvent) {
+    e.preventDefault()
+    if (busy) return
+    if (password.length < 8) return setError('Password must be at least 8 characters.')
+    setError('')
+    setBusy(true)
+    const err = await setNewPassword(password)
+    setBusy(false)
+    if (err) setError(err)
+  }
+
   const title = mode === 'signin' ? 'Welcome back' : mode === 'signup' ? 'Create your account' : 'Reset your password'
 
   return (
@@ -104,7 +116,22 @@ export default function Login() {
           <span>Solar<span className="brand-green">Pilot</span></span>
         </Link>
 
-        {!configured ? (
+        {recovery && user ? (
+          <>
+            <h1>Set a new password</h1>
+            <form onSubmit={onNewPassword} noValidate>
+              <div className="field">
+                <label htmlFor="new-password">New password</label>
+                <input id="new-password" type="password" autoComplete="new-password" maxLength={72} value={password} onChange={(e) => setPassword(e.target.value)} />
+                <small>At least 8 characters.</small>
+              </div>
+              {error && <div className="notice notice-error" role="alert">{error}</div>}
+              <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
+                {busy ? 'Please wait…' : 'Save new password'}
+              </button>
+            </form>
+          </>
+        ) : !configured ? (
           <>
             <h1>Create your profile</h1>
             <div className="notice notice-info">

@@ -6,6 +6,7 @@ import QuoteCard from '../QuoteCard'
 import { buildQuote } from '../quote'
 import { saveDesign } from '../designs'
 import { Link, useRoute } from '../router'
+import { readStudioDraft, saveStudioDraft } from './draft'
 import { renderPlanImage } from './exportPlan'
 import { bbox, pointInPoly, polygonsNear, toPt, type Frame, type LatLng, type Pt } from './geo'
 import MapView, { type PhotoBase, type Tool } from './MapView'
@@ -75,19 +76,26 @@ export default function StudioPage() {
   const { user } = useAuth()
   const siteParam = params.get('site')
 
-  const [site, setSite] = useState<SiteType>(isSiteType(siteParam) ? siteParam : 'rooftop')
-  const [settings, setSettings] = useState<Settings>(() => defaultsFor(isSiteType(siteParam) ? siteParam : 'rooftop'))
-  const [frame, setFrame] = useState<Frame | null>(null)
-  const frameRef = useRef<Frame | null>(null)
-  const [photo, setPhoto] = useState<PhotoBase | null>(null)
-  const [outline, setOutline] = useState<Pt[]>([])
-  const [obstacles, setObstacles] = useState<Pt[][]>([])
-  const [draft, setDraft] = useState<Pt[]>([])
-  const [edits, setEdits] = useState<Edits>(NO_EDITS)
+  // pick up where the person left off, unless the link asks for a different kind of site
+  const [kept] = useState(() => {
+    const d = readStudioDraft()
+    return d && (!isSiteType(siteParam) || siteParam === d.site) ? d : null
+  })
+  const firstSite: SiteType = isSiteType(siteParam) ? siteParam : 'rooftop'
+
+  const [site, setSite] = useState<SiteType>(kept?.site ?? firstSite)
+  const [settings, setSettings] = useState<Settings>(() => kept?.settings ?? defaultsFor(firstSite))
+  const [frame, setFrame] = useState<Frame | null>(kept?.frame ?? null)
+  const frameRef = useRef<Frame | null>(frame)
+  const [photo, setPhoto] = useState<PhotoBase | null>(kept?.photo ?? null)
+  const [outline, setOutline] = useState<Pt[]>(kept?.outline ?? [])
+  const [obstacles, setObstacles] = useState<Pt[][]>(kept?.obstacles ?? [])
+  const [draft, setDraft] = useState<Pt[]>(kept?.draft ?? [])
+  const [edits, setEdits] = useState<Edits>(kept?.edits ?? NO_EDITS)
   const [tool, setTool] = useState<Tool>('outline')
   const [view, setView] = useState<View>('map')
   const [hour, setHour] = useState(12)
-  const [fitToken, setFitToken] = useState(0)
+  const [fitToken, setFitToken] = useState(kept && kept.outline.length >= 2 ? 1 : 0)
   const [scene, setScene] = useState<'satellite' | 'plain'>('satellite')
   const [ground, setGround] = useState<GroundImage | null>(null)
   const [status, setStatus] = useState('')
@@ -128,6 +136,10 @@ export default function StudioPage() {
       live = false
     }
   }, [view, frame, photo, outline, hasRoof])
+
+  useEffect(() => {
+    saveStudioDraft({ site, settings, frame, photo, outline, obstacles, draft, edits })
+  }, [site, settings, frame, photo, outline, obstacles, draft, edits])
 
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings((s) => ({ ...s, [key]: value }))
 

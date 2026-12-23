@@ -38,6 +38,11 @@ if (usable && key && looksLikeSecretKey(key)) {
 
 export const isSupabaseConfigured = usable && !!key && !looksLikeSecretKey(key)
 
+// Read the address before the Supabase client consumes it: a password reset link arrives as
+// #access_token=...&type=recovery, and a used or expired link as #error=...
+export const fromResetLink = /[#&]type=recovery(&|$)/.test(window.location.hash)
+export const fromBadLink = /[#&]error_code=/.test(window.location.hash)
+
 // null until real keys are added, so the site still works in demo mode.
 export const supabase: SupabaseClient | null =
   isSupabaseConfigured && url && key ? createClient(url, key) : null

@@ -9,7 +9,8 @@ import {
 } from 'react'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 
-import { isSupabaseConfigured, supabase } from './supabase'
+import { clearStudioDraft } from './studio/draft'
+import { fromResetLink, isSupabaseConfigured, supabase } from './supabase'
 
 export type Profile = { fullName: string; phone: string; city: string }
 export type AppUser = { id: string; email: string; profile: Profile; demo: boolean }
@@ -29,6 +30,9 @@ type AuthValue = {
   updateProfile: (profile: Profile) => Promise<string | null>
   resetPassword: (email: string) => Promise<string | null>
   continueDemo: (profile: Profile) => void
+  /** true after a password reset link, until a new password is saved */
+  recovery: boolean
+  setNewPassword: (password: string) => Promise<string | null>
 }
 
 const AuthContext = createContext<AuthValue | null>(null)
@@ -92,6 +96,7 @@ function friendly(message: string) {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AppUser | null>(null)
   const [loading, setLoading] = useState(true)
+  const [recovery, setRecovery] = useState(fromResetLink)
 
   useEffect(() => {
     if (!supabase) {
@@ -105,7 +110,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(data.session ? fromSupabase(data.session.user) : null)
       setLoading(false)
     })
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true)
       setUser(session ? fromSupabase(session.user) : null)
     })
     return () => {
@@ -144,6 +150,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       /* storage unavailable */
     }
     setUser(null)
+    setRecovery(false)
+    clearStudioDraft()
   }, [])
 
   const updateProfile = useCallback(
@@ -176,6 +184,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return error ? friendly(error.message) : null
   }, [])
 
+  const setNewPassword = useCallback(async (password: string) => {
+    if (!supabase) return 'Password reset is not connected yet.'
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error) return friendly(error.message)
+    setRecovery(false)
+    return null
+  }, [])
+
   const continueDemo = useCallback((profile: Profile) => {
     try {
       localStorage.setItem(DEMO_KEY, JSON.stringify({ profile }))
@@ -196,8 +212,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       updateProfile,
       resetPassword,
       continueDemo,
+      recovery,
+      setNewPassword,
     }),
-    [user, loading, signIn, signUp, signOut, updateProfile, resetPassword, continueDemo],
+    [user, loading, signIn, signUp, signOut, updateProfile, resetPassword, continueDemo, recovery, setNewPassword],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

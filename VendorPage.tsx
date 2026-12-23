@@ -72,11 +72,13 @@ export default function VendorPage() {
     e.preventDefault()
     setError('')
     setDone('')
-    // bots fill hidden fields and submit within a second; people do not
-    if (trap || Date.now() - opened.current < 4000) {
+    // bots fill hidden fields
+    if (trap) {
       setDone('Thanks. We will check your profile shortly.')
       return
     }
+    // bots also submit at once; a real person is asked to press again
+    if (Date.now() - opened.current < 4000) return setError('That was quick. Please check your details and press the button again.')
     const clean = cleanVendor(form)
     const problem = checkVendor(clean)
     if (problem) return setError(problem)

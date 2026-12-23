@@ -10,8 +10,9 @@ import Login from './Login'
 import Partners from './Partners'
 import Profile from './Profile'
 import VendorPage from './VendorPage'
-import { Link, useRoute } from './router'
+import { Link, navigate, useRoute } from './router'
 import StudioPage from './studio/StudioPage'
+import { fromBadLink } from './supabase'
 
 type Page = { title: string; element: ReactNode }
 
@@ -48,7 +49,7 @@ function NotFound() {
 
 function Shell() {
   const route = useRoute()
-  const { user } = useAuth()
+  const { user, recovery } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const mainRef = useRef<HTMLElement | null>(null)
 
@@ -69,6 +70,12 @@ function Shell() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
+
+  // password reset links and expired links land on the sign-in page
+  const needsPassword = recovery && !!user
+  useEffect(() => {
+    if (needsPassword || fromBadLink) navigate('/login')
+  }, [needsPassword])
 
   const here = (to: string) => (route.path === to ? 'page' : undefined)
   const initial = (user?.profile.fullName || user?.email || 'U').charAt(0).toUpperCase()
