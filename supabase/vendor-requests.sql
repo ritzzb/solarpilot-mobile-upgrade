@@ -23,8 +23,8 @@
 --
 -- Also switch on in Supabase > Authentication:
 --   - "Confirm email" (sign-ups must verify their email before they get a session)
---   - Attack protection: enable CAPTCHA (Cloudflare Turnstile or hCaptcha) and
---     keep the default sign-in rate limits.
+--   - Keep the default sign-in rate limits. Leave CAPTCHA off for now: the website
+--     does not send a CAPTCHA token yet, so switching it on would block sign-in.
 
 
 -- ---------- helpers ----------
