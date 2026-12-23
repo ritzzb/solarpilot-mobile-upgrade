@@ -100,7 +100,8 @@ with (security_invoker = false) as
   from public.vendors
   where status = 'verified';
 
-revoke all on public.vendor_listings from public;
+-- Supabase may grant anon and authenticated full rights on new objects, so revoke from them too.
+revoke all on public.vendor_listings from public, anon, authenticated;
 grant select on public.vendor_listings to anon, authenticated;
 
 -- (needs the vendors table above, so it is created here)
@@ -202,7 +203,8 @@ with (security_invoker = false) as
   join public.vendors v on v.id = r.vendor_id
   where v.owner_id = auth.uid() and v.status = 'verified';
 
-revoke all on public.vendor_inbox from public;
+-- Supabase may grant anon and authenticated full rights on new objects, so revoke from them too.
+revoke all on public.vendor_inbox from public, anon, authenticated;
 grant select on public.vendor_inbox to authenticated;
 
 -- What a customer sees: their own requests with the vendor's business name.
@@ -214,7 +216,8 @@ with (security_invoker = false) as
   join public.vendors v on v.id = r.vendor_id
   where r.customer_id = auth.uid();
 
-revoke all on public.customer_requests from public;
+-- Supabase may grant anon and authenticated full rights on new objects, so revoke from them too.
+revoke all on public.customer_requests from public, anon, authenticated;
 grant select on public.customer_requests to authenticated;
 
 -- ---------- how you verify a vendor ----------
