@@ -24,6 +24,12 @@ function looksLikeSecretKey(value: string) {
   }
 }
 
+// Supabase removes the #access_token=... part of a reset-password link as soon as the
+// client starts, so we must read it here, BEFORE createClient() runs below.
+const hash = typeof window === 'undefined' ? '' : window.location.hash
+export const openedFromRecoveryLink = /[#&]type=recovery(&|$)/.test(hash)
+export const openedFromBadLink = /[#&]error_code=/.test(hash)
+
 const usable =
   !looksLikePlaceholder(url) &&
   !looksLikePlaceholder(key) &&

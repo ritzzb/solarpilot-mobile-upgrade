@@ -9,7 +9,13 @@ import {
 } from 'react'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 
-import { isSupabaseConfigured, supabase } from './supabase'
+import { navigate } from './router'
+import {
+  isSupabaseConfigured,
+  openedFromBadLink,
+  openedFromRecoveryLink,
+  supabase,
+} from './supabase'
 
 export type Profile = { fullName: string; phone: string; city: string }
 export type AppUser = { id: string; email: string; profile: Profile; demo: boolean }
@@ -28,6 +34,11 @@ type AuthValue = {
   signOut: () => Promise<void>
   updateProfile: (profile: Profile) => Promise<string | null>
   resetPassword: (email: string) => Promise<string | null>
+  /** true after the user opened a reset-password email link and must pick a new password */
+  recovering: boolean
+  /** true when the user opened a reset link that is expired or already used */
+  badResetLink: boolean
+  updatePassword: (password: string) => Promise<string | null>
   continueDemo: (profile: Profile) => void
 }
 
@@ -85,6 +96,10 @@ function friendly(message: string) {
   if (m.includes('email not confirmed')) return 'Please confirm your email first, then sign in.'
   if (m.includes('rate limit') || m.includes('too many'))
     return 'Too many attempts. Please wait a minute and try again.'
+  if (m.includes('different from the old') || m.includes('same as the old'))
+    return 'Please choose a password you have not used before.'
+  if (m.includes('reauthenticat') || m.includes('current password') || m.includes('expired'))
+    return 'This reset link has expired. Please request a new one.'
   if (m.includes('password')) return 'Please choose a stronger password (at least 8 characters).'
   return 'Something went wrong. Please try again.'
 }
@@ -92,6 +107,7 @@ function friendly(message: string) {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AppUser | null>(null)
   const [loading, setLoading] = useState(true)
+  const [recovering, setRecovering] = useState(openedFromRecoveryLink)
 
   useEffect(() => {
     if (!supabase) {
@@ -105,7 +121,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(data.session ? fromSupabase(data.session.user) : null)
       setLoading(false)
     })
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovering(true)
       setUser(session ? fromSupabase(session.user) : null)
     })
     return () => {
@@ -176,6 +193,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return error ? friendly(error.message) : null
   }, [])
 
+  const updatePassword = useCallback(async (password: string) => {
+    if (!supabase) return 'Password change is not connected yet.'
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error) return friendly(error.message)
+    setRecovering(false)
+    return null
+  }, [])
+
+  // Reset-link visitors land on the home page; send them to the new-password form.
+  useEffect(() => {
+    if ((recovering || openedFromBadLink) && !window.location.hash.startsWith('#/login')) {
+      navigate('/login')
+    }
+  }, [recovering])
+
   const continueDemo = useCallback((profile: Profile) => {
     try {
       localStorage.setItem(DEMO_KEY, JSON.stringify({ profile }))
@@ -195,9 +227,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signOut,
       updateProfile,
       resetPassword,
+      recovering,
+      badResetLink: openedFromBadLink,
+      updatePassword,
       continueDemo,
     }),
-    [user, loading, signIn, signUp, signOut, updateProfile, resetPassword, continueDemo],
+    [user, loading, signIn, signUp, signOut, updateProfile, resetPassword, recovering, updatePassword, continueDemo],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
