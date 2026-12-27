@@ -14,7 +14,7 @@ export default function Partners() {
         <header className="page-head">
           <span className="eyebrow">For partners</span>
           <h1>Grow your solar business with SolarPilot.</h1>
-          <p>Installers, EPCs, technicians and suppliers: join a network built around customers who have a plan.</p>
+          <p>Installers, EPCs and technicians: join a network built around customers who have a plan.</p>
         </header>
         <Photo name="partners" art="network" alt="Solar installers working together on a project" />
       </div>
