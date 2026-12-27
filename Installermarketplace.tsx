@@ -264,7 +264,7 @@ export default function InstallerMarketplace() {
                 <div className="installer-avatar">
                   {installer.name.charAt(0)}
                 </div>
-                <span className="demo-badge">Demo listing</span>
+                <span className="demo-badge">{installer.demo ? 'Demo listing' : 'Verified'}</span>
               </div>
 
               <div className="installer-card-content">
