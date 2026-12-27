@@ -30,6 +30,7 @@ export default function InstallerMarketplace() {
   const [projectType, setProjectType] = useState('Residential')
   const [customerMessage, setCustomerMessage] = useState('')
   const [real, setReal] = useState<Installer[]>([])
+  const [loaded, setLoaded] = useState(false)
   const [designId, setDesignId] = useState('')
   const [trap, setTrap] = useState('')
   const [sending, setSending] = useState(false)
@@ -37,15 +38,23 @@ export default function InstallerMarketplace() {
   const opened = useRef(0)
   const { user } = useAuth()
 
-  // verified partners from the database come first, then the sample listings
+  // Verified partners from the database. The sample (demo) listings are shown only
+  // while there is no verified partner yet, so customers never see fake cards next to real ones.
   useEffect(() => {
     let live = true
-    void loadVerifiedVendors().then((list) => live && setReal(list))
+    void loadVerifiedVendors()
+      .then((list) => live && setReal(list))
+      .catch(() => undefined)
+      .finally(() => live && setLoaded(true))
     return () => {
       live = false
     }
   }, [])
-  const installers = useMemo(() => [...real, ...demoInstallers], [real])
+  const installers = useMemo(
+    () => (!loaded ? [] : real.length > 0 ? real : demoInstallers),
+    [loaded, real],
+  )
+  const showingDemo = loaded && real.length === 0
   const myDesigns = useMemo(() => (user && !user.demo ? loadDesigns(user.id) : []), [user])
 
   const filteredInstallers = useMemo(() => {
@@ -210,7 +219,7 @@ export default function InstallerMarketplace() {
           <div>
             <h3>Explore professionals</h3>
             <p>
-              {filteredInstallers.length} demonstration profiles found
+              {filteredInstallers.length} {showingDemo ? 'demonstration profiles' : filteredInstallers.length === 1 ? 'verified professional' : 'verified professionals'} found
             </p>
           </div>
 
@@ -302,7 +311,7 @@ export default function InstallerMarketplace() {
           ))}
         </div>
 
-        {filteredInstallers.length === 0 && (
+        {loaded && filteredInstallers.length === 0 && (
           <div className="no-results">
             <div>⌕</div>
             <h3>No matching professionals found</h3>
