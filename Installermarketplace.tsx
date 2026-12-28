@@ -116,11 +116,34 @@ export default function InstallerMarketplace() {
   const closeDialogsRef = useRef(closeDialogs)
   closeDialogsRef.current = closeDialogs
 
-  // Escape closes, page behind does not scroll, focus moves into the dialog.
+  // Focus goes back to the button that opened the dialog.
+  useEffect(() => {
+    if (!dialogOpen) return
+    const opener = document.activeElement as HTMLElement | null
+    return () => opener?.focus()
+  }, [dialogOpen])
+
+  // Escape closes, Tab stays inside, page behind does not scroll, focus moves into the dialog.
   useEffect(() => {
     if (!dialogOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeDialogsRef.current()
+      if (e.key !== 'Tab') return
+      const dialog = document.querySelector('.marketplace-modal')
+      const items = dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not(:disabled), input:not([tabindex="-1"]), select, textarea',
+      )
+      if (!dialog || !items?.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      const inside = dialog.contains(document.activeElement)
+      if (e.shiftKey && (!inside || document.activeElement === first)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
     const previous = document.body.style.overflow
@@ -141,9 +164,14 @@ export default function InstallerMarketplace() {
       setSubmitted(true)
       return
     }
-    // bots fill the hidden field or submit within a second
-    if (trap || Date.now() - opened.current < 3000) {
+    // bots fill the hidden field
+    if (trap) {
       setSubmitted(true)
+      return
+    }
+    // bots also submit at once; a real person is asked to press again
+    if (Date.now() - opened.current < 3000) {
+      setSendError('That was quick. Please check your details and press send again.')
       return
     }
     const design = myDesigns.find((d) => d.id === designId)

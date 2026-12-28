@@ -16,6 +16,7 @@ import {
   openedFromRecoveryLink,
   supabase,
 } from './supabase'
+import { clearStudioDraft } from './studio/draft'
 
 export type Profile = { fullName: string; phone: string; city: string }
 export type AppUser = { id: string; email: string; profile: Profile; demo: boolean }
@@ -161,6 +162,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       /* storage unavailable */
     }
     setUser(null)
+    setRecovering(false)
+    clearStudioDraft()
   }, [])
 
   const updateProfile = useCallback(
