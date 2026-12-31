@@ -492,6 +492,9 @@ export default function InstallerMarketplace() {
                     placeholder="Describe your solar requirements..."
                     rows={3}
                   />
+                  {!selected.demo && (
+                    <small>Please do not type your phone number here. The installer gets it when you choose them.</small>
+                  )}
 
                   {!selected.demo && myDesigns.length > 0 && (
                     <>
