@@ -7,6 +7,7 @@ const FEED =
   'https://news.google.com/rss/search?q=%22Surya+Ghar%22+(site:pib.gov.in+OR+site:mnre.gov.in)&hl=en-IN&gl=IN&ceid=IN:en'
 const OUT = 'public/updates.json'
 const OFFICIAL = /(^|\.)(pib|mnre)\.gov\.in$/
+const LINK_HOSTS = /^(news\.google\.com|([a-z0-9-]+\.)*(pib|mnre)\.gov\.in)$/
 const MAX_ITEMS = 10
 
 const decode = (s) =>
@@ -30,6 +31,7 @@ export function parseFeed(xml) {
     if (!OFFICIAL.test(host)) continue
     const link = tag(block, 'link')
     if (!/^https:\/\/[^\s<>"']+$/.test(link)) continue
+    try { if (!LINK_HOSTS.test(new URL(link).hostname)) continue } catch { continue }
     const time = Date.parse(tag(block, 'pubDate'))
     if (Number.isNaN(time)) continue
     const title = tag(block, 'title').replace(/\s+-\s+[^-]+$/, '').replace(/<[^>]*>/g, '').slice(0, 200)

@@ -22,3 +22,8 @@ for (const bad of [null, undefined, 42, '', '<item>', '\u0000<item><source url='
 const many = Array.from({ length: 15 }, (_, i) => item({ date: `Tue, ${String(i + 1).padStart(2, '0')} Dec 2025 10:00:00 GMT` })).join('')
 r = parseFeed(many); assert.equal(r.length, 10); assert.equal(r[0].date, '2025-12-15')
 console.log('fetch-updates: ALL PASSED')
+// links must point to Google News or a government host
+assert.equal(parseFeed(item({ link: 'https://evil.example/x' })).length, 0)
+assert.equal(parseFeed(item({ link: 'https://news.google.com.evil.example/x' })).length, 0)
+assert.equal(parseFeed(item({ link: 'https://www.pib.gov.in/x' })).length, 1)
+console.log('fetch-updates link hosts: ALL PASSED')
