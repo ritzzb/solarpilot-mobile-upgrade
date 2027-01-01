@@ -12,7 +12,7 @@
 .chip input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .status-pill { padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-transform: capitalize; background: #eef2f6; }
-.status-verified { background: var(--green-l); color: var(--green-d); }
+.status-verified { background: var(--success-l); color: var(--success); }
 .status-pending { background: #fff4d6; color: #7a5a00; }
 .status-rejected, .status-suspended { background: #fde8e8; color: #9b1c1c; }
 .inbox { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }

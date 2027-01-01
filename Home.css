@@ -18,8 +18,8 @@
 .hero-points li { position: relative; padding-left: 22px; font-size: 0.92rem; font-weight: 600; color: var(--ink-2); }
 .hero-points li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
 
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(22, 163, 106, 0.5); animation: pulse 2s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(22, 163, 106, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 163, 106, 0); } }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(20, 120, 232, 0.5); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(20, 120, 232, 0); } 100% { box-shadow: 0 0 0 0 rgba(20, 120, 232, 0); } }
 
 .hero-visual { position: relative; }
 .illus { width: 100%; height: auto; border-radius: 28px; box-shadow: var(--shadow-l); }
@@ -74,7 +74,7 @@
   box-shadow: var(--shadow-s);
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
-.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #c8e6d6; }
+.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #bcd9f8; }
 .service-tag { margin-top: 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-d); }
 .service-card p { color: var(--muted); font-size: 0.96rem; }
 .service-card > a { margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: var(--green-d); }
@@ -123,7 +123,7 @@
   height: 640px;
   background:
     radial-gradient(520px 320px at 78% 28%, rgba(245, 165, 36, 0.16), transparent 70%),
-    radial-gradient(560px 360px at 12% 8%, rgba(22, 163, 106, 0.12), transparent 70%);
+    radial-gradient(560px 360px at 12% 8%, rgba(20, 120, 232, 0.12), transparent 70%);
   pointer-events: none;
 }
 
@@ -194,7 +194,7 @@
 .flow-photo,
 .hero-photo {
   display: block;
-  background: #e8f1ec;
+  background: var(--color-tint);
 }
 .flow-photo {
   border-radius: 14px;

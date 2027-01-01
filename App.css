@@ -6,27 +6,47 @@
 
 :root {
   color-scheme: light;
-  --ink: #0f2438;
-  --ink-2: #324a5f;
-  --muted: #5a6e81;
-  --line: #e3e9ef;
-  --bg: #f6f9fb;
-  --card: #ffffff;
-  --green: #16a36a;
-  --green-d: #0f7f52;
-  --green-l: #e7f6ee;
+  /* SolarPilot brand. Use these exact values; see design-system/solarpilot/MASTER.md */
+  --pilot-navy: #10233f;
+  --electric-blue: #1478e8;
+  --solar-lime: #b8e83b;   /* accent only: never text on a light background */
+  --cloud-white: #f4f7fb;
+  --slate-grey: #52647a;
+  --pure-white: #ffffff;
+
+  /* roles */
+  --color-action: #0f68cc;        /* Electric Blue, darkened so white text passes WCAG AA */
+  --color-action-hover: #0f5db8;
+  --color-tint: #e8f2fd;
+  --ink: var(--pilot-navy);
+  --ink-2: #33445e;
+  --muted: var(--slate-grey);
+  --line: #e1e7f0;
+  --bg: var(--cloud-white);
+  --card: var(--pure-white);
+  --navy: var(--pilot-navy);
+  --navy-2: #1a3559;
+  --success: #0f7f52;
+  --success-l: #e7f6ee;
   --amber: #f5a524;
-  --navy: #0c2238;
-  --navy-2: #123352;
   --danger: #b42318;
   --danger-l: #fef0ee;
-  --info-l: #eaf3fc;
+  --info-l: var(--color-tint);
+
+  /* older names still used across the stylesheets; they now point at the brand blue */
+  --green: var(--electric-blue);
+  --green-d: var(--color-action-hover);
+  --green-l: var(--color-tint);
+
+  --font-head: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
   --radius-s: 10px;
   --radius: 16px;
   --radius-l: 24px;
-  --shadow-s: 0 1px 2px rgba(15, 36, 56, 0.06), 0 2px 10px rgba(15, 36, 56, 0.04);
-  --shadow: 0 12px 32px -14px rgba(15, 36, 56, 0.22);
-  --shadow-l: 0 30px 70px -30px rgba(15, 36, 56, 0.4);
+  --shadow-s: 0 1px 2px rgba(16, 35, 63, 0.06), 0 2px 10px rgba(16, 35, 63, 0.04);
+  --shadow: 0 12px 32px -14px rgba(16, 35, 63, 0.22);
+  --shadow-l: 0 30px 70px -30px rgba(16, 35, 63, 0.4);
   --maxw: 1180px;
   --nav-h: 72px;
   --bottom-nav-h: 0px;
@@ -49,7 +69,7 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--ink);
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
@@ -64,7 +84,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 
-h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 800; }
+h1, h2, h3 { font-family: var(--font-head); letter-spacing: -0.02em; line-height: 1.15; font-weight: 700; }
 h1 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.4rem); }
 h2 { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem); }
 h3 { font-size: 1.1rem; }
@@ -219,7 +239,7 @@ main:focus, main:focus-visible { outline: none; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.eyebrow-light { background: rgba(255, 255, 255, 0.14); color: #bdf0d6; }
+.eyebrow-light { background: rgba(255, 255, 255, 0.14); color: var(--solar-lime); }
 
 .card {
   background: var(--card);
@@ -266,7 +286,7 @@ small { font-size: 0.82rem; color: var(--muted); }
   border: 1px solid transparent;
   border-radius: 12px;
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   text-align: center;
   transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
@@ -275,11 +295,11 @@ small { font-size: 0.82rem; color: var(--muted); }
 .btn:active:not(:disabled) { transform: scale(0.98); }
 .btn:disabled { opacity: 0.5; }
 .btn-primary {
-  background: linear-gradient(180deg, #1bb676, var(--green-d));
+  background: var(--color-action);
   color: #fff;
-  box-shadow: 0 10px 22px -10px rgba(15, 127, 82, 0.8);
+  box-shadow: 0 10px 22px -10px rgba(20, 120, 232, 0.8);
 }
-.btn-primary:hover:not(:disabled) { box-shadow: 0 14px 26px -10px rgba(15, 127, 82, 0.9); }
+.btn-primary:hover:not(:disabled) { background: var(--color-action-hover); box-shadow: 0 14px 26px -10px rgba(20, 120, 232, 0.9); }
 .btn-outline { background: #fff; border-color: #cdd8e1; color: var(--ink); }
 .btn-outline:hover:not(:disabled) { border-color: var(--green); color: var(--green-d); }
 .btn-ghost { background: transparent; color: var(--ink-2); }
@@ -326,7 +346,7 @@ small { font-size: 0.82rem; color: var(--muted); }
 .field select:focus {
   outline: none;
   border-color: var(--green);
-  box-shadow: 0 0 0 4px rgba(22, 163, 106, 0.18);
+  box-shadow: 0 0 0 4px rgba(20, 120, 232, 0.18);
 }
 .field input[aria-invalid='true'] { border-color: var(--danger); }
 .field-error { color: var(--danger); }
@@ -349,7 +369,7 @@ small { font-size: 0.82rem; color: var(--muted); }
 
 .notice { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; }
 .notice-error { background: var(--danger-l); color: var(--danger); border: 1px solid #f7c8c1; }
-.notice-ok { background: var(--green-l); color: var(--green-d); border: 1px solid #bfe5d1; }
+.notice-ok { background: var(--success-l); color: var(--success); border: 1px solid #bfe5d1; }
 .notice-info { background: var(--info-l); color: #1d4f7a; border: 1px solid #c6def2; }
 .notice-warn { background: #fff6e5; color: #8a5a00; border: 1px solid #f6dca3; }
 
@@ -376,7 +396,7 @@ small { font-size: 0.82rem; color: var(--muted); }
 .calc-result { min-height: 300px; display: grid; align-content: start; gap: 12px; }
 .estimate-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .estimate-row span { color: var(--ink-2); }
-.estimate-row strong { font-size: 1.25rem; color: var(--green-d); white-space: nowrap; }
+.estimate-row strong { font-weight: 500; font-variant-numeric: tabular-nums; font-size: 1.25rem; color: var(--green-d); white-space: nowrap; }
 
 /* ---------- partners / cta ---------- */
 
@@ -405,7 +425,7 @@ small { font-size: 0.82rem; color: var(--muted); }
   margin: 0 auto;
   padding: 40px clamp(24px, 5vw, 56px);
   border-radius: var(--radius-l);
-  background: radial-gradient(900px 300px at 100% 0%, rgba(22, 163, 106, 0.35), transparent 60%), linear-gradient(135deg, var(--navy), var(--navy-2));
+  background: radial-gradient(900px 300px at 100% 0%, rgba(20, 120, 232, 0.35), transparent 60%), linear-gradient(135deg, var(--navy), var(--navy-2));
   color: #fff;
 }
 .cta-band h2 { margin: 12px 0 8px; }
@@ -518,7 +538,7 @@ small { font-size: 0.82rem; color: var(--muted); }
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 24px -12px rgba(15, 36, 56, 0.18);
+    box-shadow: 0 -8px 24px -12px rgba(16, 35, 63, 0.18);
   }
   .mobile-bottom-nav a {
     display: flex;
@@ -559,6 +579,6 @@ main > * { animation: page-in 0.35s ease both; }
 
 /* PM Surya Ghar updates */
 .updates ul { list-style: none; margin: 0 0 12px; padding: 0; }
-.updates li { padding: 10px 0; border-bottom: 1px solid var(--line, #e3e8e4); }
+.updates li { padding: 10px 0; border-bottom: 1px solid var(--line, #e1e7f0); }
 .updates li small { display: block; margin-top: 2px; font-size: 13px; opacity: .7; }
 .updates a { overflow-wrap: anywhere; }

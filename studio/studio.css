@@ -367,7 +367,7 @@
 }
 
 .sp-btn-primary:hover:not(:disabled) {
-  background: #0b6c45;
+  background: var(--color-action-hover);
 }
 
 .sp-icon-btn {
@@ -682,4 +682,4 @@
 }
 
 .sp-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9rem; }
-.sp-check input { width: 20px; height: 20px; accent-color: #16a36a; }
+.sp-check input { width: 20px; height: 20px; accent-color: var(--color-action); }
