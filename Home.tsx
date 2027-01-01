@@ -261,7 +261,7 @@ export default function Home() {
 
       <section className="section studio-teaser">
         <div className="teaser-visual">
-          <Photo name="studio" art="rooftop" alt="Example: panels laid out on a roof around a marked obstruction" className="teaser-photo" />
+          <Photo name="studio" art="rooftop" alt="Solar panels on a tiled roof under a rainbow" className="teaser-photo" />
         </div>
         <div className="teaser-copy">
           <span className="eyebrow">Design Studio</span>

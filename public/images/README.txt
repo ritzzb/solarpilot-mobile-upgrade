@@ -6,7 +6,7 @@ farm.jpg         ground mounted solar in a field
 installer.jpg    technician installing panels (Home)
 installers.jpg   technician on a roof (Installers page)
 partners.jpg     installers or a team at work (Partners page)
-studio.jpg       Home page, beside "Open Design Studio" (now a crop of the flow3 example image)
+studio.jpg       Home page, beside "Open Design Studio"
 
 If a file is missing, the site shows its illustration instead.
 Use only photos you took or that you have the right to use. Keep any credit the licence asks for.
