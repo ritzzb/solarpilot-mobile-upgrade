@@ -27,6 +27,18 @@
 --     does not send a CAPTCHA token yet, so switching it on would block sign-in.
 
 
+-- Stop if the security migrations are already applied: running this file again would undo them.
+do $$
+begin
+  if to_regprocedure('public.vendors_guard()') is not null
+     or to_regprocedure('private.vendor_listings()') is not null
+     or exists (select 1 from pg_catalog.pg_proc
+                where oid = to_regprocedure('public.limit_design_requests()') and prosrc like '%pg_advisory%') then
+    raise exception 'Security migrations are already applied. Do not run this older file again.';
+  end if;
+end;
+$$;
+
 -- ---------- helpers ----------
 
 -- true when the signed-in user has confirmed their email address

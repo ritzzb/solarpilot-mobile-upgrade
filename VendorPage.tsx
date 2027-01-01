@@ -93,7 +93,10 @@ export default function VendorPage() {
     if (v) setForm(v)
     setEditing(false)
     setBusy(false)
-    setDone(vendor ? 'Profile updated.' : 'Profile sent. We will verify it and you will see the status here.')
+    if (!vendor) setDone('Profile sent. We will verify it and you will see the status here.')
+    else if (vendor.status === 'verified' && v?.status === 'pending') {
+      setDone('Profile updated. You changed identity details, so we will verify your profile again.')
+    } else setDone('Profile updated.')
   }
 
   if (loading || !ready) return <div className="page"><p role="status">Loading…</p></div>
@@ -149,6 +152,12 @@ export default function VendorPage() {
       {showForm && (
         <form className="card vendor-form" onSubmit={onSubmit} noValidate>
           <h2>Business details</h2>
+          {vendor?.status === 'verified' && (
+            <p className="muted">
+              If you change the business name, contact person, mobile number, city, state, PIN code or GST number,
+              your profile is hidden from customers until we verify it again.
+            </p>
+          )}
           <div className="field-row">
             <div className="field">
               <label htmlFor="v-biz">Business name</label>
