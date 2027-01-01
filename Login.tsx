@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 
 import { EMAIL_RE, PHONE_RE, cleanText, useAuth } from './auth'
 import { Link, navigate, safeNext, useRoute } from './router'
+import Logo from './brand/Logo'
 
 type Mode = 'signin' | 'signup' | 'reset'
 
@@ -118,9 +119,8 @@ export default function Login() {
   return (
     <div className="auth-wrap">
       <div className="card auth-card">
-        <Link to="/" className="brand auth-brand" aria-label="SolarPilot home">
-          <span className="brand-icon" aria-hidden="true">☀</span>
-          <span>Solar<span className="brand-green">Pilot</span></span>
+        <Link to="/" className="brand auth-brand" aria-label="SolarPilot AI home">
+          <Logo />
         </Link>
 
         {!configured ? (

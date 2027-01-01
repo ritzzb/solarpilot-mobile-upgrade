@@ -1,5 +1,7 @@
 # SolarPilot AI
 
+**The Intelligence Behind Solar.** Brand rules: `design-system/solarpilot/MASTER.md`.
+
 React + TypeScript + Vite website for planning solar on rooftops, farms and commercial spaces,
 with an installer marketplace. Supabase is used for sign-in.
 

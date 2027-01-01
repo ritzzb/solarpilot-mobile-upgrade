@@ -83,7 +83,6 @@ function HeroVisual() {
     <div className="hero-visual">
       <RoofIllustration />
       <div className="floating-card" aria-hidden="true">
-        <span className="floating-icon">☀</span>
         <div>
           <strong>Your roof, planned</strong>
           <small>Panels fitted for you</small>
@@ -98,28 +97,28 @@ function StepArt({ kind }: { kind: Art }) {
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 5; c++) {
       const skip = kind === 'obstacle' && r === 1 && c >= 2 && c <= 3
-      if (!skip) panels.push(<rect key={`${r}${c}`} x={62 + c * 34} y={62 + r * 24} width={30} height={20} rx={2} fill="#143b63" stroke="#cfe9ff" strokeOpacity={0.7} />)
+      if (!skip) panels.push(<rect key={`${r}${c}`} x={62 + c * 34} y={62 + r * 24} width={30} height={20} rx={2} fill="#0b3c6f" stroke="#cfe9ff" strokeOpacity={0.7} />)
     }
   }
   return (
     <svg className="flow-art" viewBox="0 0 280 180" role="img" aria-label={`Illustration for step: ${kind}`}>
-      <rect width="280" height="180" rx="18" fill={kind === 'map' || kind === 'outline' ? '#9db98a' : '#e8f1ec'} />
+      <rect width="280" height="180" rx="18" fill={kind === 'map' || kind === 'outline' ? '#9db98a' : '#eaf0f8'} />
       {kind === 'map' && (
         <>
           <path d="M0 120 Q70 90 140 112 T280 96" stroke="#c9d8b8" strokeWidth="14" fill="none" />
           <rect x="96" y="66" width="62" height="44" fill="#d9d4c8" />
           <rect x="20" y="16" width="170" height="30" rx="8" fill="#fff" />
           <rect x="30" y="26" width="90" height="10" rx="5" fill="#d5dee7" />
-          <rect x="196" y="16" width="64" height="30" rx="8" fill="#16a36a" />
+          <rect x="196" y="16" width="64" height="30" rx="8" fill="#0b3c6f" />
         </>
       )}
       {kind === 'outline' && (
         <>
           <rect x="96" y="66" width="86" height="54" fill="#d9d4c8" />
-          <polygon points="60,50 220,50 220,130 60,130" fill="#16a36a" fillOpacity="0.15" stroke="#16a36a" strokeWidth="3" strokeDasharray="8 6" />
+          <polygon points="60,50 220,50 220,130 60,130" fill="#0b3c6f" fillOpacity="0.15" stroke="#0b3c6f" strokeWidth="3" strokeDasharray="8 6" />
           {[[60, 50], [220, 50], [220, 130], [60, 130]].map(([x, y], i) => (
             <g key={i}>
-              <circle cx={x} cy={y} r="12" fill="#0f7f52" stroke="#fff" strokeWidth="2" />
+              <circle cx={x} cy={y} r="12" fill="#0b3c6f" stroke="#fff" strokeWidth="2" />
               <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{i + 1}</text>
             </g>
           ))}
@@ -127,7 +126,7 @@ function StepArt({ kind }: { kind: Art }) {
       )}
       {(kind === 'obstacle' || kind === 'panels') && (
         <>
-          <polygon points="46,44 234,44 234,142 46,142" fill="#f3f6f9" stroke="#16a36a" strokeWidth="2" strokeDasharray="8 6" />
+          <polygon points="46,44 234,44 234,142 46,142" fill="#f3f6f9" stroke="#0b3c6f" strokeWidth="2" strokeDasharray="8 6" />
           {panels}
           {kind === 'obstacle' && (
             <polygon points="126,84 198,84 198,108 126,108" fill="#d92d20" fillOpacity="0.35" stroke="#d92d20" strokeWidth="2" />
@@ -145,7 +144,7 @@ function StepArt({ kind }: { kind: Art }) {
         <>
           <rect x="52" y="20" width="176" height="140" rx="12" fill="#fff" stroke="#d5dee7" />
           <text x="68" y="46" fontSize="12" fontWeight="700" fill="#0f2438">Indicative quote</text>
-          <text x="68" y="78" fontSize="22" fontWeight="700" fill="#0f7f52">10.5 kWp</text>
+          <text x="68" y="78" fontSize="22" fontWeight="700" fill="#0b3c6f">10.5 kWp</text>
           {[96, 112, 128].map((y) => (
             <g key={y}>
               <rect x="68" y={y} width="86" height="7" rx="3" fill="#d5dee7" />
@@ -164,7 +163,7 @@ function RoofIllustration({ compact = false }: { compact?: boolean }) {
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 8; c++) {
       cells.push(
-        <rect key={`${r}-${c}`} x={118 + c * 38} y={132 + r * 26} width={35} height={22} rx={2} fill="#143b63" stroke="#cfe9ff" strokeOpacity={0.75} />,
+        <rect key={`${r}-${c}`} x={118 + c * 38} y={132 + r * 26} width={35} height={22} rx={2} fill="#0b3c6f" stroke="#cfe9ff" strokeOpacity={0.75} />,
       )
     }
   }
@@ -177,12 +176,12 @@ function RoofIllustration({ compact = false }: { compact?: boolean }) {
     >
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff4d6" />
-          <stop offset="1" stopColor="#e8f6ef" />
+          <stop offset="0" stopColor="#fff1e2" />
+          <stop offset="1" stopColor="#eaf0f8" />
         </linearGradient>
         <radialGradient id="sunfill" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#ffd76a" />
-          <stop offset="1" stopColor="#f5a524" />
+          <stop offset="1" stopColor="#f58220" />
         </radialGradient>
         <clipPath id="roofclip">
           <polygon points="136,206 168,128 352,128 384,206" />
@@ -191,16 +190,16 @@ function RoofIllustration({ compact = false }: { compact?: boolean }) {
       <rect width="520" height="380" rx="28" fill="url(#sky)" />
       <circle cx="424" cy="84" r="64" fill="#ffd76a" opacity="0.3" />
       <circle cx="424" cy="84" r="38" fill="url(#sunfill)" />
-      <path d="M0 296 Q130 248 260 286 T520 266 V380 H0Z" fill="#cfe9dc" />
-      <path d="M0 334 Q150 292 300 328 T520 312 V380 H0Z" fill="#b6dcc7" />
+      <path d="M0 296 Q130 248 260 286 T520 266 V380 H0Z" fill="#dbe5f2" />
+      <path d="M0 334 Q150 292 300 328 T520 312 V380 H0Z" fill="#c3d3e8" />
       <polygon points="116,214 150,120 370,120 404,214" fill="#dfe7ee" />
       <polygon points="136,206 168,128 352,128 384,206" fill="#e9eff5" />
       <g clipPath="url(#roofclip)">{cells}</g>
       <rect x="136" y="214" width="248" height="106" fill="#ffffff" stroke="#d5dee7" />
       <rect x="160" y="238" width="52" height="46" rx="3" fill="#cfe3f2" />
       <rect x="308" y="238" width="52" height="46" rx="3" fill="#cfe3f2" />
-      <rect x="234" y="256" width="52" height="64" rx="3" fill="#16a36a" />
-      <rect x="0" y="320" width="520" height="60" fill="#a9d4bd" opacity="0.55" />
+      <rect x="234" y="256" width="52" height="64" rx="3" fill="#0b3c6f" />
+      <rect x="0" y="320" width="520" height="60" fill="#b9cbe3" opacity="0.55" />
     </svg>
   )
 }
@@ -210,13 +209,14 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <span className="eyebrow"><i className="live-dot" aria-hidden="true" /> India&apos;s solar connection platform</span>
+          <span className="eyebrow">SolarPilot AI · Made for India</span>
           <h1>
-            Plan your solar. <span>See it on your own roof.</span>
+            The Intelligence <span>Behind Solar.</span>
           </h1>
+          <p className="hero-motto">Discover. Compare. Connect. Grow.</p>
           <p className="lead">
-            Find your rooftop, farm or commercial space on the satellite map and watch panels and
-            structures fit into it. Then connect with trusted solar professionals.
+            Find your rooftop, farm or commercial space on the satellite map, see panels fitted
+            into it, then take your plan to a solar professional.
           </p>
           <div className="hero-actions">
             <Link to="/studio" className="btn btn-primary btn-lg">Try the Design Studio ↗</Link>
@@ -232,13 +232,21 @@ export default function Home() {
         <HeroVisual />
       </section>
 
-      <section className="trust-strip" aria-label="SolarPilot community">
-        <div>Built for India&apos;s solar ecosystem</div>
-        <div><span>●</span> Customers</div>
-        <div><span>●</span> Installers</div>
-        <div><span>●</span> Technicians</div>
-        <div><span>●</span> Suppliers</div>
-      </section>
+      <nav className="journeys" aria-label="Choose your journey">
+        <div className="journey">
+          <h2>I want solar</h2>
+          <p>For homes, businesses and farms.</p>
+          <Link to="/calculator">Estimate your savings</Link>
+          <Link to="/studio">Design your layout</Link>
+          <Link to="/installers">Find installers</Link>
+        </div>
+        <div className="journey journey-partner">
+          <h2>I work in solar</h2>
+          <p>For installers, contractors, technicians and suppliers.</p>
+          <Link to="/partners">See how partnering works</Link>
+          <Link to="/vendor">Sign up your business</Link>
+        </div>
+      </nav>
 
       <section className="section">
         <div className="section-heading">
@@ -320,7 +328,7 @@ export default function Home() {
 
       <section className="cta-band">
         <div>
-          <span className="eyebrow eyebrow-light">Grow with SolarPilot</span>
+          <span className="eyebrow eyebrow-light">Grow with SolarPilot AI</span>
           <h2>Are you a solar professional?</h2>
           <p>Meet customers who already have a plan, with a profile that shows your services and service area.</p>
         </div>

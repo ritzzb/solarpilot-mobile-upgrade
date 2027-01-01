@@ -71,7 +71,6 @@ export function Row({ label, value, big }: { label: string; value: ReactNode; bi
 export function Empty({ text }: { text: string }) {
   return (
     <div className="empty-state">
-      <div className="empty-icon" aria-hidden="true">☀</div>
       <h3>Your result appears here</h3>
       <p>{text}</p>
     </div>

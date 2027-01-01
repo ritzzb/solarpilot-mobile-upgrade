@@ -2,6 +2,8 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import './App.css'
 
+import Logo from './brand/Logo'
+
 import { AuthProvider, useAuth } from './auth'
 import CalculatorPage from './CalculatorPage'
 import Home from './Home'
@@ -16,14 +18,14 @@ import StudioPage from './studio/StudioPage'
 type Page = { title: string; element: ReactNode }
 
 const pages: Record<string, Page> = {
-  '/': { title: 'SolarPilot | Plan solar on your roof or farm', element: <Home /> },
-  '/installers': { title: 'Find solar installers | SolarPilot', element: <InstallerMarketplace /> },
-  '/studio': { title: 'Design Studio | SolarPilot', element: <StudioPage /> },
-  '/calculator': { title: 'Solar calculator | SolarPilot', element: <CalculatorPage /> },
-  '/partners': { title: 'For partners | SolarPilot', element: <Partners /> },
-  '/vendor': { title: 'Partner profile | SolarPilot', element: <VendorPage /> },
-  '/login': { title: 'Sign in | SolarPilot', element: <Login /> },
-  '/profile': { title: 'Your profile | SolarPilot', element: <Profile /> },
+  '/': { title: 'SolarPilot AI | The Intelligence Behind Solar', element: <Home /> },
+  '/installers': { title: 'Find solar installers | SolarPilot AI', element: <InstallerMarketplace /> },
+  '/studio': { title: 'Design Studio | SolarPilot AI', element: <StudioPage /> },
+  '/calculator': { title: 'Solar calculator | SolarPilot AI', element: <CalculatorPage /> },
+  '/partners': { title: 'For partners | SolarPilot AI', element: <Partners /> },
+  '/vendor': { title: 'Partner profile | SolarPilot AI', element: <VendorPage /> },
+  '/login': { title: 'Sign in | SolarPilot AI', element: <Login /> },
+  '/profile': { title: 'Your profile | SolarPilot AI', element: <Profile /> },
 }
 
 const navItems = [
@@ -32,6 +34,14 @@ const navItems = [
   { to: '/calculator', label: 'Calculator' },
   { to: '/partners', label: 'For Partners' },
 ]
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  )
+}
 
 function NotFound() {
   return (
@@ -57,7 +67,7 @@ function Shell() {
   useEffect(() => {
     setMenuOpen(false)
     window.scrollTo(0, 0)
-    document.title = page ? page.title : 'Page not found | SolarPilot'
+    document.title = page ? page.title : 'Page not found | SolarPilot AI'
     mainRef.current?.focus({ preventScroll: true })
   }, [route.path, page])
 
@@ -80,9 +90,8 @@ function Shell() {
       </a>
 
       <header className="navbar">
-        <Link className="brand" to="/" aria-label="SolarPilot home">
-          <span className="brand-icon" aria-hidden="true">☀</span>
-          <span>Solar<span className="brand-green">Pilot</span></span>
+        <Link className="brand" to="/" aria-label="SolarPilot AI home">
+          <Logo />
         </Link>
 
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main">
@@ -123,10 +132,10 @@ function Shell() {
         <div className="footer-main">
           <div className="footer-brand">
             <Link className="brand footer-logo" to="/">
-              <span className="brand-icon" aria-hidden="true">☀</span>
-              <span>Solar<span className="brand-green">Pilot</span></span>
+              <Logo className="on-navy" />
             </Link>
-            <p>Powering India&apos;s solar connections.</p>
+            <p className="footer-tagline">The Intelligence Behind Solar.</p>
+            <p>Discover. Compare. Connect. Grow.</p>
           </div>
           <div>
             <strong>Platform</strong>
@@ -146,17 +155,17 @@ function Shell() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} SolarPilot. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} SolarPilot AI. All rights reserved.</span>
           <span>Layouts and estimates are indicative, not a quotation.</span>
         </div>
       </footer>
 
       <nav className="mobile-bottom-nav" aria-label="Quick navigation">
-        <Link to="/" aria-current={here('/')}><span aria-hidden="true">⌂</span><small>Home</small></Link>
-        <Link to="/installers" aria-current={here('/installers')}><span aria-hidden="true">⌕</span><small>Installers</small></Link>
-        <Link to="/studio" className="bottom-primary" aria-current={here('/studio')}><span aria-hidden="true">▦</span><small>Studio</small></Link>
-        <Link to="/calculator" aria-current={here('/calculator')}><span aria-hidden="true">∑</span><small>Calculator</small></Link>
-        <Link to={user ? '/profile' : '/login'} aria-current={here(user ? '/profile' : '/login')}><span aria-hidden="true">☺</span><small>{user ? 'Profile' : 'Sign in'}</small></Link>
+        <Link to="/" aria-current={here('/')}><Icon d="M3 11l9-8 9 8M5 10v10h14V10" /><small>Home</small></Link>
+        <Link to="/installers" aria-current={here('/installers')}><Icon d="M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.5 15.5L21 21" /><small>Installers</small></Link>
+        <Link to="/studio" aria-current={here('/studio')}><Icon d="M4 4h16v16H4zM4 12h16M12 4v16" /><small>Studio</small></Link>
+        <Link to="/calculator" aria-current={here('/calculator')}><Icon d="M6 3h12v18H6zM9 7h6M9 12h.01M15 12h.01M9 16h.01M15 16h.01" /><small>Calculator</small></Link>
+        <Link to={user ? '/profile' : '/login'} aria-current={here(user ? '/profile' : '/login')}><Icon d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-4 4-6 8-6s7 2 8 6" /><small>{user ? 'Profile' : 'Sign in'}</small></Link>
       </nav>
     </div>
   )

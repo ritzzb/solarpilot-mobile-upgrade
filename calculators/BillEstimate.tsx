@@ -74,7 +74,6 @@ export default function BillEstimate() {
             </>
           ) : (
             <div className="empty-state">
-              <div className="empty-icon" aria-hidden="true">☀</div>
               <h3>Your estimate appears here</h3>
               <p>Enter your bill and press calculate.</p>
             </div>
