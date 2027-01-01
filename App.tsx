@@ -12,6 +12,7 @@ import Profile from './Profile'
 import VendorPage from './VendorPage'
 import { Link, useRoute } from './router'
 import StudioPage from './studio/StudioPage'
+import Logo from './Logo'
 
 type Page = { title: string; element: ReactNode }
 
@@ -81,8 +82,7 @@ function Shell() {
 
       <header className="navbar">
         <Link className="brand" to="/" aria-label="SolarPilot home">
-          <span className="brand-icon" aria-hidden="true">☀</span>
-          <span>Solar<span className="brand-green">Pilot</span></span>
+          <Logo />
         </Link>
 
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main">
@@ -123,8 +123,7 @@ function Shell() {
         <div className="footer-main">
           <div className="footer-brand">
             <Link className="brand footer-logo" to="/">
-              <span className="brand-icon" aria-hidden="true">☀</span>
-              <span>Solar<span className="brand-green">Pilot</span></span>
+              <Logo />
             </Link>
             <p>Powering India&apos;s solar connections.</p>
           </div>

@@ -158,7 +158,7 @@ function StepArt({ kind }: { kind: Art }) {
   )
 }
 
-function RoofIllustration({ compact = false }: { compact?: boolean }) {
+function RoofIllustration() {
   // Roof face is a trapezoid; panels are clipped to it so they always sit "on" the roof.
   const cells: ReactNode[] = []
   for (let r = 0; r < 3; r++) {
@@ -170,7 +170,7 @@ function RoofIllustration({ compact = false }: { compact?: boolean }) {
   }
   return (
     <svg
-      className={compact ? 'illus illus-compact' : 'illus'}
+      className="illus"
       viewBox="0 0 520 380"
       role="img"
       aria-label="Illustration of solar panels fitted on a rooftop"
@@ -261,7 +261,7 @@ export default function Home() {
 
       <section className="section studio-teaser">
         <div className="teaser-visual">
-          <RoofIllustration compact />
+          <Photo name="studio" art="rooftop" alt="Example: panels laid out on a roof around a marked obstruction" className="teaser-photo" />
         </div>
         <div className="teaser-copy">
           <span className="eyebrow">Design Studio</span>

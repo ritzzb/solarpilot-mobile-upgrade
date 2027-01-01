@@ -128,17 +128,11 @@ main:focus, main:focus-visible { outline: none; }
   letter-spacing: -0.02em;
   color: var(--ink);
 }
-.brand-green { color: var(--green); }
+.brand-accent { color: #f58220; }
 .brand-icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #ffd25e, var(--amber));
-  color: #fff;
-  font-size: 1.15rem;
-  box-shadow: 0 6px 16px -6px rgba(245, 165, 36, 0.7);
+  width: 38px;
+  height: 38px;
+  flex: none;
 }
 
 .nav-links {
