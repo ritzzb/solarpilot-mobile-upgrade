@@ -19,11 +19,11 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #16a36a;
+  color: #0b3c6f;
 }
 
 .marketplace-heading h1 {
-  color: #102a43;
+  color: #0b3c6f;
   font-size: clamp(29px, 4vw, 43px);
   letter-spacing: -1.7px;
   margin: 15px 0;
@@ -64,7 +64,7 @@
   border: 1px solid #dce4eb;
   border-radius: 8px;
   background: white;
-  color: #102a43;
+  color: #0b3c6f;
   padding: 13px;
   font: inherit;
   font-size: 12px;
@@ -75,12 +75,12 @@
 .enquiry-modal input:focus,
 .enquiry-modal select:focus,
 .enquiry-modal textarea:focus {
-  border-color: #16a36a;
-  box-shadow: 0 0 0 3px #16a36a18;
+  border-color: #0b3c6f;
+  box-shadow: 0 0 0 3px #0b3c6f18;
 }
 
 .marketplace-search-button {
-  background: #16a36a;
+  background: #0b3c6f;
   border: none;
   color: white;
   padding: 14px 18px;
@@ -92,7 +92,7 @@
 }
 
 .marketplace-search-button:hover {
-  background: #128455;
+  background: #0b3c6f;
 }
 
 .marketplace-toolbar {
@@ -104,7 +104,7 @@
 }
 
 .marketplace-toolbar h3 {
-  color: #102a43;
+  color: #0b3c6f;
   font-size: 20px;
 }
 
@@ -144,8 +144,8 @@
 
 .category-filter.active {
   color: white;
-  background: #102a43;
-  border-color: #102a43;
+  background: #0b3c6f;
+  border-color: #0b3c6f;
 }
 
 .installer-grid {
@@ -165,7 +165,7 @@
 
 .installer-card:hover {
   transform: translateY(-4px);
-  border-color: #b6dfc9;
+  border-color: #c3d3e8;
   box-shadow: 0 12px 28px #102a4310;
 }
 
@@ -181,8 +181,8 @@
 .profile-avatar {
   display: grid;
   place-items: center;
-  background: #e7f5ed;
-  color: #128455;
+  background: #eaf0f8;
+  color: #0b3c6f;
   font-weight: 800;
   border-radius: 12px;
   width: 50px;
@@ -205,7 +205,7 @@
 }
 
 .installer-card-content h3 {
-  color: #102a43;
+  color: #0b3c6f;
   font-size: 16px;
   margin-bottom: 9px;
 }
@@ -217,7 +217,7 @@
 }
 
 .installer-location span {
-  color: #16a36a;
+  color: #0b3c6f;
 }
 
 .installer-description {
@@ -235,8 +235,8 @@
 }
 
 .installer-tags span {
-  background: #eaf7f0;
-  color: #128455;
+  background: #eaf0f8;
+  color: #0b3c6f;
   border-radius: 5px;
   padding: 6px 9px;
   font-size: 12px;
@@ -254,7 +254,7 @@
 }
 
 .installer-services span::first-letter {
-  color: #16a36a;
+  color: #0b3c6f;
 }
 
 .installer-card-footer {
@@ -269,7 +269,7 @@
   border: 1px solid #dce4eb;
   border-radius: 7px;
   background: white;
-  color: #102a43;
+  color: #0b3c6f;
   padding: 11px 8px;
   font-size: 12px;
   font-weight: 700;
@@ -278,17 +278,17 @@
 
 .enquiry-button {
   color: white;
-  background: #16a36a;
-  border-color: #16a36a;
+  background: #0b3c6f;
+  border-color: #0b3c6f;
 }
 
 .view-profile-button:hover {
-  border-color: #16a36a;
-  color: #128455;
+  border-color: #0b3c6f;
+  color: #0b3c6f;
 }
 
 .enquiry-button:hover {
-  background: #128455;
+  background: #0b3c6f;
 }
 
 .no-results {
@@ -300,12 +300,12 @@
 
 .no-results > div {
   font-size: 35px;
-  color: #16a36a;
+  color: #0b3c6f;
 }
 
 .no-results h3 {
   margin: 12px 0;
-  color: #102a43;
+  color: #0b3c6f;
 }
 
 .no-results p {
@@ -317,7 +317,7 @@
 .marketplace-partner {
   margin-top: 50px;
   padding: 35px;
-  background: #102a43;
+  background: #0b3c6f;
   border-radius: 14px;
   display: flex;
   justify-content: space-between;
@@ -337,8 +337,8 @@
 }
 
 .marketplace-partner a {
-  background: #f59e0b;
-  color: #102a43;
+  background: #f58220;
+  color: #0b3c6f;
   padding: 14px 18px;
   border-radius: 8px;
   font-size: 12px;
@@ -374,7 +374,7 @@
   right: 18px;
   top: 15px;
   background: #f1f4f7;
-  color: #102a43;
+  color: #0b3c6f;
   border: none;
   border-radius: 50%;
   width: 44px;
@@ -391,7 +391,7 @@
 
 .marketplace-modal h2 {
   font-size: 23px;
-  color: #102a43;
+  color: #0b3c6f;
   margin: 16px 0 10px;
 }
 
@@ -402,7 +402,7 @@
 }
 
 .marketplace-modal h4 {
-  color: #102a43;
+  color: #0b3c6f;
   font-size: 13px;
   margin-top: 23px;
 }
@@ -453,8 +453,8 @@
   width: 55px;
   height: 55px;
   margin: auto;
-  background: #e7f5ed;
-  color: #16a36a;
+  background: #eaf0f8;
+  color: #0b3c6f;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -780,4 +780,4 @@
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .partner-prompt { margin-top: 12px; font-size: 0.95rem; }
-.partner-prompt a { color: var(--green-d, #0f7f52); font-weight: 700; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.partner-prompt a { color: var(--navy); font-weight: 700; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }

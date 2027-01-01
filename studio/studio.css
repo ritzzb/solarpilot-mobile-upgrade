@@ -56,9 +56,9 @@
 }
 
 .sp-sites button[aria-pressed='true'] {
-  border-color: var(--green);
-  background: var(--green-l);
-  box-shadow: inset 0 0 0 1px var(--green);
+  border-color: var(--navy);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--navy);
 }
 
 /* ---------- layout ---------- */
@@ -142,8 +142,8 @@
 
 .sp-tools button[aria-pressed='true'] {
   color: #fff;
-  background: var(--green-d);
-  border-color: var(--green-d);
+  background: var(--navy);
+  border-color: var(--navy);
 }
 
 .sp-tools button:disabled {
@@ -259,7 +259,7 @@
 }
 
 .sp-results button:hover {
-  background: var(--green-l);
+  background: var(--tint);
 }
 
 .sp-layers {
@@ -324,7 +324,7 @@
 }
 
 .sp-dot-roof span {
-  background: var(--green-d);
+  background: var(--navy);
 }
 
 .sp-dot-obstacle span {
@@ -362,12 +362,12 @@
 
 .sp-btn-primary {
   color: #fff;
-  background: var(--green-d);
-  border-color: var(--green-d);
+  background: var(--navy);
+  border-color: var(--navy);
 }
 
 .sp-btn-primary:hover:not(:disabled) {
-  background: #0b6c45;
+  background: #082d54;
 }
 
 .sp-icon-btn {
@@ -420,7 +420,7 @@
   margin: 8px 0 0;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--green-d);
+  color: var(--navy);
 }
 
 .sp-slider {
@@ -432,7 +432,7 @@
 .sp-slider input {
   width: 100%;
   min-height: 44px;
-  accent-color: var(--green-d);
+  accent-color: var(--navy);
 }
 
 /* ---------- side cards ---------- */
@@ -513,7 +513,7 @@
 .sp-field input[type='range'] {
   width: 100%;
   min-height: 44px;
-  accent-color: var(--green-d);
+  accent-color: var(--navy);
 }
 
 .sp-row {
@@ -682,4 +682,4 @@
 }
 
 .sp-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9rem; }
-.sp-check input { width: 20px; height: 20px; accent-color: #16a36a; }
+.sp-check input { width: 20px; height: 20px; accent-color: #0b3c6f; }

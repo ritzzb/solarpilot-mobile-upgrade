@@ -11,15 +11,14 @@
 }
 
 .hero-copy h1 { margin: 18px 0 18px; }
-.hero-copy h1 span { display: block; color: var(--green-d); }
+.hero-copy h1 span { display: block; color: var(--navy); }
 .lead { max-width: 54ch; color: var(--ink-2); font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.2rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-points { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; }
 .hero-points li { position: relative; padding-left: 22px; font-size: 0.92rem; font-weight: 600; color: var(--ink-2); }
-.hero-points li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.hero-points li::before { content: '✓'; position: absolute; left: 0; color: var(--navy); font-weight: 800; }
 
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(22, 163, 106, 0.5); animation: pulse 2s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(22, 163, 106, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 163, 106, 0); } }
+.hero-motto { margin: -6px 0 14px; font-family: var(--font-head); font-size: 1.1rem; font-weight: 500; color: var(--navy); }
 
 .hero-visual { position: relative; }
 .illus { width: 100%; height: auto; border-radius: 28px; box-shadow: var(--shadow-l); }
@@ -36,26 +35,19 @@
   border-radius: 16px;
   box-shadow: var(--shadow);
 }
-.floating-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #ffd25e, var(--amber)); color: #fff; font-size: 1.2rem; }
 .floating-card strong { display: block; line-height: 1.2; }
 .floating-card small { display: block; }
 
-.trust-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 28px;
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 18px 20px;
-  border-block: 1px solid var(--line);
-  color: var(--ink-2);
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-.trust-strip div:first-child { color: var(--ink); font-weight: 800; }
-.trust-strip span { color: var(--green); font-size: 0.7rem; margin-right: 4px; }
+.journeys { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; max-width: var(--maxw); margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; background: var(--card); }
+.journey { display: grid; align-content: start; padding: var(--space-5); }
+.journey h2 { font-size: 1.35rem; }
+.journey p { color: var(--muted); margin-bottom: var(--space-2); }
+.journey a { display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-top: 1px solid var(--line); font-weight: 600; color: var(--navy); }
+.journey a::after { content: '→'; color: var(--orange); }
+.journey-partner { background: var(--navy); color: #fff; }
+.journey-partner p { color: #c9d8ec; }
+.journey-partner a { color: #fff; border-color: rgba(255, 255, 255, 0.18); }
+.journey-partner a:focus-visible { outline-color: #fff; }
 
 .section { max-width: var(--maxw); margin: 0 auto; padding: 72px 20px 0; }
 .section-heading { max-width: 640px; margin: 0 auto 36px; text-align: center; }
@@ -74,10 +66,10 @@
   box-shadow: var(--shadow-s);
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
-.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #c8e6d6; }
-.service-tag { margin-top: 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-d); }
+.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #c3d3e8; }
+.service-tag { margin-top: 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
 .service-card p { color: var(--muted); font-size: 0.96rem; }
-.service-card > a { margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: var(--green-d); }
+.service-card > a { margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: var(--navy); }
 
 .studio-teaser {
   display: grid;
@@ -108,23 +100,11 @@
   .hero-actions .btn { flex: 1 1 100%; }
   .section { padding: 52px 16px 0; }
   .section-heading { text-align: left; margin-bottom: 24px; }
-  .trust-strip { justify-content: flex-start; padding: 14px 16px; gap: 8px 18px; }
-  .trust-strip div:first-child { flex-basis: 100%; }
   .floating-card { left: 12px; bottom: -14px; }
+  .journeys { margin: 0 16px; }
+  /* phones: less scrolling. The hero already shows a roof, so drop the repeat drawing. */
+  .teaser-visual, .service-card .service-art, .how-section { display: none; }  /* the walkthrough above covers the same steps */
   .cta-band { margin-top: 52px; }
-}
-
-.hero { position: relative; }
-.hero::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -80px -30vw auto -30vw;
-  height: 640px;
-  background:
-    radial-gradient(520px 320px at 78% 28%, rgba(245, 165, 36, 0.16), transparent 70%),
-    radial-gradient(560px 360px at 12% 8%, rgba(22, 163, 106, 0.12), transparent 70%);
-  pointer-events: none;
 }
 
 /* Design Studio walkthrough */
@@ -155,7 +135,7 @@
 .flow-num {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--green-d);
+  color: var(--navy);
 }
 
 .flow-copy h3 {
@@ -194,7 +174,7 @@
 .flow-photo,
 .hero-photo {
   display: block;
-  background: #e8f1ec;
+  background: #eaf0f8;
 }
 .flow-photo {
   border-radius: 14px;

@@ -1,7 +1,7 @@
 /* quote card */
-.quote-total { display: grid; gap: 2px; margin-bottom: 14px; padding: 14px 16px; border-radius: 14px; background: var(--green-l); }
+.quote-total { display: grid; gap: 2px; margin-bottom: 14px; padding: 14px 16px; border-radius: 14px; background: var(--tint); }
 .quote-total span { font-size: 0.82rem; font-weight: 700; color: var(--ink-2); }
-.quote-total strong { font-size: 1.25rem; letter-spacing: -0.02em; color: var(--green-d); }
+.quote-total strong { font-size: 1.25rem; letter-spacing: -0.02em; color: var(--navy); }
 .quote-table { width: 100%; margin-bottom: 12px; border-collapse: collapse; font-size: 0.9rem; }
 .quote-table th, .quote-table td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .quote-table thead th { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }

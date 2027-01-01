@@ -208,7 +208,7 @@ export default function MapView(props: Props) {
     const ring = (pts: Pt[]) => pts.map(ll)
 
     if (outline.length >= 2) {
-      const style = { renderer, color: '#16a36a', weight: 3, dashArray: '8 6', fillColor: '#16a36a', fillOpacity: 0.1, interactive: false }
+      const style = { renderer, color: '#0b3c6f', weight: 3, dashArray: '8 6', fillColor: '#0b3c6f', fillOpacity: 0.1, interactive: false }
       if (outline.length >= 3) L.polygon(ring(outline), style).addTo(group)
       else L.polyline(ring(outline), style).addTo(group)
     }
@@ -218,7 +218,7 @@ export default function MapView(props: Props) {
       }
     }
     if (draft.length >= 2) {
-      const style = { renderer, color: '#f79009', weight: 3, dashArray: '6 5', fillColor: '#f79009', fillOpacity: 0.2, interactive: false }
+      const style = { renderer, color: '#f58220', weight: 3, dashArray: '6 5', fillColor: '#f58220', fillOpacity: 0.2, interactive: false }
       if (draft.length >= 3) L.polygon(ring(draft), style).addTo(group)
       else L.polyline(ring(draft), style).addTo(group)
     }

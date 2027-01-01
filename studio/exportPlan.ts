@@ -48,7 +48,7 @@ export async function renderPlanImage({ frame, photo, outline, obstacles, plan, 
     }
   }
   if (!drewPicture) {
-    ctx.fillStyle = '#e6eee9'
+    ctx.fillStyle = '#e6ecf5'
     ctx.fillRect(0, 0, width, height)
   }
 
@@ -61,11 +61,11 @@ export async function renderPlanImage({ frame, photo, outline, obstacles, plan, 
   }
 
   path(outline)
-  ctx.fillStyle = 'rgba(22,163,106,0.12)'
+  ctx.fillStyle = 'rgba(11, 60, 111,0.12)'
   ctx.fill()
   ctx.setLineDash([10, 7])
   ctx.lineWidth = 3
-  ctx.strokeStyle = '#16a36a'
+  ctx.strokeStyle = '#0b3c6f'
   ctx.stroke()
   ctx.setLineDash([])
 
@@ -89,7 +89,7 @@ export async function renderPlanImage({ frame, photo, outline, obstacles, plan, 
   }
 
   // title bar
-  ctx.fillStyle = '#0c2238'
+  ctx.fillStyle = '#0b3c6f'
   ctx.fillRect(0, height, width, bannerH)
   ctx.fillStyle = '#ffffff'
   ctx.textBaseline = 'middle'
