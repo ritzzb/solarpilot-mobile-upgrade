@@ -1,0 +1,14 @@
+{
+  "name": "SolarPilot AI",
+  "short_name": "SolarPilot",
+  "description": "The Intelligence Behind Solar.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#F5F8FC",
+  "theme_color": "#0B3C6F",
+  "icons": [
+    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
